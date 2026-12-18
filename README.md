@@ -80,7 +80,7 @@ This is a web/PWA implementation. The service worker's cache strategy does **not
 From the repository root:
 
 ```bash
-npm ci
+npm run install:ci
 npm run dev
 ```
 
@@ -93,7 +93,7 @@ npm run build
 npm run lint
 ```
 
-The build command runs the repository's Vinext framework wrapper. The lint command runs ESLint.
+The build command runs the repository's Vinext framework wrapper. The lint command runs ESLint. The repository's installer wrapper is intentional; use `npm run install:ci` rather than substituting a bare `npm ci`.
 
 ### Engineering regression checks
 
@@ -105,7 +105,7 @@ node tests/engineering-checks.cjs
 
 The test script exercises Fourier and inverse-transform examples, parser safety, RLC response cases, passive-energy decay, convolution and KaTeX rendering. It uses esbuild and the installed project dependencies.
 
-There is currently **no** `npm run verify` script in `package.json`. Do not use that command unless a future commit adds it.
+There is currently **no** `npm run verify` script in the current branch's `package.json`. Some historical Android 1.1.x reports refer to `npm run verify` in their separate archived source tree; that command is not available in this repository checkout.
 
 ## Repository structure
 
@@ -119,11 +119,50 @@ scripts/      Build, environment and development helpers
 docs/         Engineering implementation standards
 ```
 
+## Previous Android 1.1.x releases — development history
+
+The project also has earlier Android release records in the owner's ChatGPT Library. These are historical release reports for a separate Android-capable source archive, not evidence that the corresponding native project is present in the current GitHub `main` branch.
+
+### 1.1.0 — 14 November 2026
+
+The release report records:
+- KaTeX-based mathematical rendering and an offline MathLive mathematical editor.
+- The navy welcome experience and persistent Light, Dark and System Default appearance settings.
+- A three-dot navigation menu, programme/year/semester/course navigation, 63 supplied Electrical Engineering curriculum entries, and editable course/notes structures for the other two programmes.
+- PDF import, an offline PDF.js reader, page navigation, zoom, search, and Android file-picker support.
+- 15 bundled PDFs, 42 lecture figures, and 38 verified Drive course-folder links.
+- RC, RL, RLC, Bode, transform, convolution, study-note and export tools.
+
+The 1.1.0 report records successful TypeScript/web and Android debug builds, APK signing and asset checks, numerical checks, and Chromium browser checks. It explicitly says physical Android startup, airplane-mode relaunch, native file-picker/clipboard/print and system-bar behavior were not device-tested. It was a test APK, not a Play Store release.
+
+### 1.1.2 — 15 November 2026
+
+The release report records:
+- A single navy welcome screen and programme-to-course navigation with back-state preservation.
+- A local PDF reader with continuous pages, zoom, text search, retry and remembered reading position; 21 bundled PDFs and 42 figures.
+- MathLive keyboard cleanup and improved exact mathematical formatting.
+- Larger Bode plots with collapsible legends, pinch zoom, pan and fullscreen.
+- Improved transform derivations and supported exact inverse-Laplace examples.
+
+The report records successful TypeScript and production builds, mathematical regression checks, Chromium browser tests, PDF first-page checks and Android debug compilation/signing checks. It also explicitly notes that no physical Android device or emulator was available for native interaction testing.
+
+### 1.1.3 — 15 November 2026
+
+The release report records a document-packaging change:
+- 13 documents with verified Drive URLs were moved to external Google Drive open/download links.
+- Eight original PDFs remained bundled.
+- Calculators, study notes, 42 figures, the eight retained PDFs and user-imported PDFs remained available offline.
+- The reported APK size fell from 205.2 MiB to 30.8 MiB (85.0%).
+
+The report records successful TypeScript and production builds, asset checks and browser checks. Native Android compilation, signing and package checks were performed, but physical installation and external-app launching were not tested.
+
+These 1.1.x reports are useful historical implementation and QA records. Their test results apply to the archived Android source/builds described in those reports; they must not be attributed to the current GitHub web branch without re-running the relevant checks.
+
 ## Platform and release status
 
-The current `main` branch is the web application described above. It contains a PWA manifest and service worker, but the repository tree does not currently contain an `android/` Android Studio project or a `desktop/` Windows WebView2 project.
+The current `main` branch is the web application described above. It contains a PWA manifest and service worker, but the repository tree does not currently contain the Android Studio project used for the historical 1.1.x APKs, or a `desktop/` Windows WebView2 project.
 
-Accordingly, this README makes no claim that a native Android APK, Windows executable, signed release package or Play Store submission can be built from this branch. Those deliverables require their platform projects, build configuration and release verification to be present in the repository.
+The Android 1.1.0–1.1.3 reports document real earlier APK builds, but their source archives and Android project are not included in this current branch. The current branch therefore cannot be assumed to reproduce those APKs. No Windows EXE/installer build is documented in those Android reports, and no native Windows desktop project is present here. This README makes no claim that a native Android APK or Windows executable can be built from the current branch.
 
 ## Verification boundaries
 
