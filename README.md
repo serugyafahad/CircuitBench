@@ -164,6 +164,31 @@ The current `main` branch is the web application described above. It contains a 
 
 The Android 1.1.0–1.1.3 reports document real earlier APK builds, but their source archives and Android project are not included in this current branch. The current branch therefore cannot be assumed to reproduce those APKs. No Windows EXE/installer build is documented in those Android reports, and no native Windows desktop project is present here. This README makes no claim that a native Android APK or Windows executable can be built from the current branch.
 
+
+## Version lineage and available release artifacts
+
+The project has progressed beyond the historical 1.1.x Android reports. The latest Android package artifacts located in the owner's project files are named:
+
+- `CircuitBench-1.2.2-Android-test.apk` — approximately 30.18 MiB.
+- `CircuitBench-1.2.2-Android-sidebySide.apk` — approximately 30.18 MiB.
+
+Both APK files are present in the project archive, but their existence and filenames alone do not establish physical-device installation, runtime acceptance or Play Store readiness. No matching 1.2.2 Android source archive or complete 1.2.2 QA report was located during this audit.
+
+A separate `CircuitBench-Android-Source.zip` is available (approximately 46.76 MiB). Inspection of its internal `android/app/build.gradle` identifies **versionName 1.0.1 / versionCode 2**, and its package metadata also says 1.0.0. It is an older source snapshot, not the matching source for the 1.2.2 APKs. Its own testing notes say physical-device acceptance was still pending. It must not be represented as the 1.2.2 source.
+
+The latest Windows executable previously recorded in the project history is **1.2.1**; an updated 1.2.2 Windows executable was not located. Therefore the platform artifact record is:
+
+| Platform / artifact | Latest evidence located | Status |
+|---|---|---|
+| Hosted web source | Current `main` source updated 18 December 2026 | Tracked in this repository; package metadata remains `0.1.0`, so do not infer a 1.2.2 release number from it. |
+| Android APK | Two files named 1.2.2 located | Artifact files exist; physical-device acceptance and matching source not established by this audit. |
+| Android source | Archive inspected; internal Gradle version 1.0.1 | Available, but stale relative to the 1.2.2 APKs. |
+| Windows executable | 1.2.1 previously recorded | No 1.2.2 Windows build located. |
+
+**Versioning rule:** 1.2.2 is a real Android artifact milestone, but the web source, Android source archive, Android APKs and Windows executable are not currently demonstrated to be one synchronized, reproducible 1.2.2 release. Keep their version labels separate until the corresponding source and build outputs are reconciled and verified.
+
+The Android APKs and older source archive are retained as project artifacts rather than committed into the web source tree. Large binary release files should be distributed as GitHub Release assets (or another controlled artifact store), not mixed into the source-code history. The current repository's `main` branch remains the latest web source snapshot.
+
 ## Verification boundaries
 
 A source-code review can confirm that files and implementation paths exist; it cannot by itself prove that every interface works on every device. Before a release, run the build and regression checks above, then manually test:
