@@ -1,133 +1,107 @@
-# vinext-starter
+﻿# CircuitBench 1.2.1
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+Open Settings → Appearance & Layout for five accent colours and three interface densities. Sky Blue is the default. Automatic density adapts to the device, and Restore Defaults resets only appearance and layout preferences.
 
-## Prerequisites
+# CircuitBench 1.2.0
 
-- Node.js `>=22.13.0`
-- Portable: Windows, macOS, or Linux; no Bash required
-- Managed Linux: managed Linux runtime with Bash, `flock`, `curl`, `sha256sum`, and GNU `timeout`
-- Git and `tar` (including Windows `tar.exe`) are required for publishing; portable publication does not require Bash
+The workspace now has a dashboard with recent activity, a collapsible desktop sidebar, mobile bottom navigation, and a searchable document library. The PDF reader adds fitted views and fullscreen controls. Windows, Android, and the website share the responsive light, dark, and system themes.
 
-## Sites Lifecycle
+# CircuitBench 1.1.9
 
-The Sites initializer copies the shared starter and selects managed-linux only when `SITES_MANAGED_LINUX_CONTAINER=1`; otherwise it selects portable. It saves the selection only in ignored `.sites-runtime/execution-profile.json`. Both profiles copy/configure first, then use the plugin's separate `install-dependencies.mjs` step to measure installation independently. Edit source under `app/` and follow the Sites skill for installation, preview, builds, and publishing.
+The Windows executable opens the workbench in its own window. It uses Microsoft's WebView2 Runtime to render the bundled workbench directly and can work offline once that runtime is available. External links open in the default browser. See [desktop/README.md](desktop/README.md) for details and rebuild instructions.
 
-Run `node <plugin-root>/scripts/configure-execution-profile.mjs` only when the profile is unknown for the current checkout and environment. Profile changes do not alter tracked source or require reinstalling otherwise-valid dependencies; restart an existing preview to use the new selection. Do not commit or upload `.sites-runtime/`.
+# CircuitBench 1.1.8
 
-This starter does not use `wrangler.jsonc`.
+The magnitude and phase charts fit their available width at 100% zoom. They recalculate their geometry on resize and in fullscreen. Zoom in to pan and use Reset view to fit again. The Windows launcher serves bundled files on the same loopback address as 1.1.7. Close the previous launcher before opening the updated executable.
 
-Publish archives outside the source checkout or under its ignored `outputs/` directory. Local `.env*`, `.dev.vars*`, TypeScript build state, and tool runtime directories are ignored; keep the hosting manifest, migrations, and authored scripts in source control.
+# CircuitBench 1.1.7
 
-`install:ci` runs `npm ci` once against the shared lockfile, disables parent-workspace discovery, and includes required dev/optional dependencies despite production/omit settings. Sharp defaults to prebuilt binaries unless explicitly configured otherwise. Do not overlap installers.
+The Bode analyser identifies every magnitude and phase trace with a matching line pattern, factor name and value at the frequency cursor. Factor buttons toggle visibility in both plots. The legend stays visible in fullscreen, and PDF, SVG and image exports use the same patterns.
 
-- **Portable:** Preserve host HOME, npm cache, registry, proxy, temporary paths, retry/concurrency settings, and lifecycle-script policy. Use `--prefer-offline --no-audit --no-fund`.
-- **Managed Linux:** Use the existing project-local HOME/cache/tmp setup and Linux install lock, tarball preflight, and timeout. Restore the image-seeded npm cache only when its lockfile hash matches; retain network fallback. Builds keep their existing timeout. These helpers are not invoked by the portable profile.
+- Browser build: run `npm ci` then `npm run build:web`. Host `dist` at the root of an HTTPS site. The manifest and service worker support installation and offline use after an initial visit. Open bundled PDFs online once to cache them.
+- Android build: run `npm run build`, then assemble debug with the Android SDK. Set `CB_ANDROID_PREVIEW=1` to use the separate CircuitBench Preview package. The Android test APK installs alongside older versions and has its own local data.
+- Windows build: see [desktop/README.md](desktop/README.md). The self-contained x64 executable opens the embedded workbench in the default browser on a loopback address.
 
-`scripts/sites-env.mjs` preserves the caller's HOME, npm cache, proxy, XDG, and temporary-directory configuration while defaulting Wrangler and Miniflare state to the checkout. If npm reports an unwritable cache, select a writable path with `npm_config_cache` for that install. The `dev` and `start` scripts also keep Wrangler logs inside the checkout. Generated `.sites-runtime/` and `.wrangler/` directories are disposable and ignored by Git.
+# CircuitBench 1.1.6
 
-On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed; keep portable previews on loopback.
+Open **Transform analyser → Solve from formula tables** to select any of the 37 Laplace or 15 Fourier entries from the supplied one-page tables. Choose forward or inverse, select a row, then enter its parameters. The solution shows the matching formula, working, convergence or distribution conditions, and a substituted result. Concrete signals get time-domain and spectrum plots. Impulse stems show weight. The principal-value and finite-part curves show the ordinary values away from the singular point.
 
-For managed Linux browser QA, follow the Sites skill's managed preview reference. The daemon runs the project's Vite dev script with `--host 0.0.0.0 --port 4173 --strictPort`; use the CLI's returned URL. The ignored local profile survives the daemon's cleared environment.
+General rules involving an unspecified signal or initial values retain those quantities symbolically. For those rules, the table gives the derivation and symbolic result, with no graph until a concrete function is available. The existing free-form expression interface retains its prior recognition and numerical fallback behavior.
 
-The portable profile simulates ChatGPT sign-in only for loopback development requests. Visit `/signin-with-chatgpt?return_to=/` to sign in as `local_seedy` (`seedy@sites.test`, display name `Seedy`) and `/signout-with-chatgpt?return_to=/` to sign out. The development cookie preserves that identity across server restarts. Mock auth is disabled in the managed-linux profile and is not included in production builds; hosted authentication remains dispatch-owned.
+## Test build
 
-The Worker uses `vinext/server/fetch-handler`, including Vinext's config-aware image handling. After building, `npm start` runs that Worker locally through Wrangler on `127.0.0.1`, sharing `.wrangler/state` with dev preview and local D1 migrations; it does not deploy the site or simulate sign-in. Use the URL printed by the server. Pass `npm start -- --port <port>` to select a different built-preview port.
+Set `CB_SIDE_BY_SIDE=1` for the Android debug build to install under the **CircuitBench Formulas** app name without replacing the older app. This separate app has its own saved data. Leave that environment variable unset for the original application ID, and use the original signing key for an in-place update.
 
-Local previews use Miniflare's placeholder `Request.cf` metadata without a network lookup. Set `CLOUDFLARE_CF_FETCH_ENABLED=true` to opt into fetching preview metadata; this setting does not change hosted request metadata.
+Run `npm ci`, `npm run build`, and `npm run verify` before assembling. Run `node --import tsx scripts/transform-table.test.ts` to check catalog coverage, TeX rendering, domain checks and sample plot values.
 
-Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=true` to opt in.
+# CircuitBench 1.1.5
 
-## Included Shape
+Laplace analysis now derives exact results for constants, real exponentials and exponentially scaled sinusoids. It shows Euler expansion, integration, complex fraction simplification, the region of convergence and an example complex evaluation. The spectra use the exact result where the transform converges. Other Laplace inputs use labeled finite-window estimates with actual midpoint working.
 
-- edit site code under `app/`
-- `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `worker/index.ts` is the production Worker entrypoint and preserves request-scoped connector bindings
-- `scripts/vite/` contains the maintained Vite integrations and the vendored Sites plugin license
-- `scripts/connector-preview/` contains the local connector preview Worker and session helpers
-- the remaining `scripts/` files select execution profiles and run installation, development, and builds; the plugin's helpers orchestrate the Sites lifecycle
-- `dist/` contains generated deployment output; `.vinext/`, `.wrangler/`, and `.sites-runtime/` contain ignored local tool state
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
-- `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+# CircuitBench 1.1.4
 
-## Workspace Auth Headers
+Fixed missing square-root symbols in worked equations. A chart sizing rule was overriding the height of KaTeX radicals. The inverse Laplace example `1/(s^2+10)` now displays `sqrt(10)` in the frequency and final answer.
 
-Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.
+# CircuitBench 1.1.3 — smaller APK
 
-The user ID is stable for the same user on the same Site and different across Sites. Use it as the durable user key; use email and name for display or contact purposes.
+13 documents now use Drive links; eight supplied PDFs remain offline pending verified links. See [RELEASE-1.1.3.md](RELEASE-1.1.3.md) for details and tests. Earlier release notes below describe older builds.
 
-SIWC-authenticated workspace sites may also receive `oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty `name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by `oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
+# CircuitBench 1.1.2 — offline Android edition
 
-Treat the full name as optional and fall back to email when it is absent:
+See [RELEASE-1.1.2.md](RELEASE-1.1.2.md) for current changes, tests, installation and limitations. This version bundles **21 PDFs and 42 figures**. The notes below describe earlier releases.
 
-```tsx
-import { headers } from "next/headers";
+# CircuitBench 1.1.0 — Android upgrade
 
-export default async function Home() {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get("oai-authenticated-user-id");
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
+See [UPGRADE-REPORT.md](UPGRADE-REPORT.md) for installation, feature changes, PDF inventory, test results and remaining limits. The original source and prior APK were preserved.
 
-  const displayName = fullName ?? email;
-  // ...
-}
-```
+# CircuitBench Android — offline edition
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+This is an Android Studio project, not an APK and not a published Play Store listing.
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs optional or required ChatGPT sign-in:
+The app bundles the current CircuitBench calculators, notes, 42 lecture images and eight original PDFs. All core pages use local assets whether the device is online or offline. No login, first-run download, browser cache or service worker is required. External web links open in the user's browser. Content updates require a new app version; the app does not silently download executable web code.
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use the returned `userId` as the stable user key for user-owned records; do not use email as a durable identifier.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send anonymous visitors through Sign in with ChatGPT.
-- In a Server Component, start sign-in with `<a href={chatGPTSignInPath(returnTo)} target="_top">`. The auth helper module is server-only; do not import it into a Client Component.
-- Do not use `fetch`, XHR, a client-side router, or a framework link that can prefetch the sign-in route. SIWC must start as a top-level navigation.
-- Never request the AuthAPI authorization endpoint directly. The dispatch-owned `/signin-with-chatgpt` route must start the SIWC flow.
-- Use `chatGPTSignOutPath(returnTo)` for browser sign-out links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because they depend on per-request identity headers.
+## Bench update
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the OAuth cookies, and identity header injection. Do not implement app routes for those reserved paths. Routes that do not import and call the helper remain anonymous-compatible.
+The home bench now has Capacitance (RC) and Inductance (RL) buttons. Resistance remains adjustable in both modes. RC measures output across C and uses tau = RC; RL measures output across R and uses tau = L/R. Switching keeps the entered component values. The schematic, presets, step/pulse curves, cutoff plot and teaching notes update together. Five numerical regression tests pass (`node --experimental-strip-types --test scripts/first-order.test.mjs`).
 
-SIWC establishes identity only; it does not prove workspace membership. Use the Sites hosting platform's access policy controls for workspace-wide restrictions, or enforce explicit server-side membership or allowlist checks.
+## Included
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write actions tied to the current ChatGPT user. Leave public content anonymous.
+- Circuit lab, RC/RL/RLC explorer, Bode analyzer, Fourier/Laplace/Z transform tools, convolution, practice and Multisim guidance from the existing CircuitBench implementation.
+- 27 routes, 10 topic guides and six course notebook sections.
+- Eight PDFs with a native offline page reader, including source-page navigation.
+- Android document-save dialog for PDF, PNG, SVG, CSV and model JSON exports; image clipboard and system printing integration.
+- Local saved models. No ads, analytics, account system, backend or INTERNET permission.
 
-## Local D1 migrations
+The numerical tools keep their existing capabilities and limitations; this conversion does not add actual SPICE or Multisim execution.
 
-For a D1-backed local preview, generate SQL with `npm run db:generate`. Build once through the Sites skill's build entrypoint (or `npm run build` for standalone use) to generate `dist/server/wrangler.json`, rebuilding if bindings change. From the project root, apply each pending migration in order:
+## Build in Android Studio
 
-```sh
-node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_example.sql
-```
+1. Install Android Studio from https://developer.android.com/studio and review/accept its SDK licenses yourself.
+2. Open the `android` directory. Install Android SDK 36 and Build Tools 35.0.0 when prompted. Use JDK 17 or 21 and Gradle 8.13. The project pins Android Gradle Plugin 8.13.2.
+3. The bundled web assets are already built in `android/app/src/main/assets/www`. You do not need Node to build this exact snapshot.
+4. Build > Build App Bundle(s) / APK(s) > Build APK(s) for a debug installation, or Generate Signed Bundle / APK for release. Choose AAB for Google Play.
+5. Test a fresh installation in airplane mode before signing the release. See TESTING.md.
 
-Replace the filename with the pending migration and `DB` with your D1 binding name if different. Use `.wrangler/state`, not `.wrangler/state/v3`; Wrangler adds the versioned directories. Do not replay migrations already applied locally. This updates only the preview database; publishing applies production migrations separately.
+The official Gradle 8.13 wrapper is included. From the android directory, run `./gradlew assembleDebug` on Linux/macOS or `gradlew.bat assembleDebug` on Windows after installing and licensing the SDK.
 
-## Diagnostic Commands
+## Edit/rebuild the web tools
 
-- `npm run install:ci`: perform the one locked dependency install
-- `npm run dev`: start the Vite/Vinext development server
-- `npm run build`: build the deployable Sites artifact
-- `npm run start`: preview the built Worker locally with D1/R2 support
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+From this directory run `npm ci`, `npm run build`, then `npm run verify`. `npm run dev` previews the web UI; native PDF and save/share behavior requires Android. The web router uses client rendering directly rather than the server rendering used by the hosted site.
 
-When using the Sites plugin, follow its skill instructions for installation, builds, and publishing. These npm commands remain available for standalone use.
+## Signing and Google Play
 
-The portable build runs Vinext directly without a host `timeout` command. The managed-linux build uses `scripts/build-verified.sh` and its existing `SITES_BUILD_TIMEOUT` setting.
+The provisional package ID is `ug.circuitbench.app`. Confirm ownership/availability before the first Play upload; it cannot be changed for an existing listing. Increment versionCode for each upload. Never share signing passwords or keystores in chat or commit them.
 
-## Learn More
+Android Studio can create your upload key. Alternatively the release build reads CB_KEYSTORE, CB_STORE_PASSWORD, CB_KEY_ALIAS and CB_KEY_PASSWORD from the local environment. No signing key is included.
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+Before publication: finish device tests, create/verify your Play Console developer account, configure Play App Signing, complete the store listing, content rating, Data safety, privacy policy and required testing track. Google reviews the app; this package does not guarantee approval. Some personal accounts require a closed test with 12 testers continuously opted in for 14 days.
+
+The embedded lecture PDFs and figures retain their authors' rights. Confirm permission to distribute those documents publicly before publishing this edition; personal study access alone does not establish redistribution rights. Keep the complete personal build private until this is resolved.
+
+## Current verification limits
+
+The web build, TypeScript checks and offline asset integrity pass. Browser checks confirmed the RC preset (0.1 ms / 1590 Hz), RLC damping changes (ζ = 1 at R = 200 Ω, L = 0.1 H, C = 10 µF), bookshelf navigation and the Laplace course notebook. The SDK licenses were accepted with user authorization. Java compilation and assembleDebug pass. The companion CircuitBench-1.0.0-test.apk is debug-signed, and apksigner verifies its v2 signature. All 59 bundled web files match their source bytes, including eight PDFs. Emulator/phone tests, release AAB generation and Play submission have NOT been completed. Do not describe this project as device-tested or Play-ready.
+
+## Version 1.0.1 — offline formula rendering
+
+Equations now use KaTeX HTML layout with accessible MathML and bundled local fonts. This fixes raw TeX display in Android WebViews without MathML support. Build, TypeScript, offline asset checks, fraction markup and 19 local WOFF2 font references pass. Version code 2 uses the same test signing certificate as 1.0.0. Device visual verification remains pending.
