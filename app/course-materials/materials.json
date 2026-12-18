@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "networks",
+    "filename": "Network theory_ jss1_2026.pdf",
+    "title": "Network theory",
+    "course": "Network Theory",
+    "pages": 132,
+    "bytes": 5474919
+  },
+  {
+    "slug": "damping",
+    "filename": "network theory_ jss1 laplace _Damping.pdf",
+    "title": "Damping and transient response",
+    "course": "Network Theory",
+    "pages": 16,
+    "bytes": 1085721
+  },
+  {
+    "slug": "laplace",
+    "filename": "network theory_ jss1 laplace v2.pdf",
+    "title": "Laplace transforms",
+    "course": "Network Theory",
+    "pages": 87,
+    "bytes": 3929584
+  },
+  {
+    "slug": "frequency",
+    "filename": "network theory_ jss1 Frequency response 2026.pdf",
+    "title": "Frequency response",
+    "course": "Network Theory",
+    "pages": 52,
+    "bytes": 2204278
+  },
+  {
+    "slug": "fourier",
+    "filename": "network theory_ jss1_Fourier.pdf",
+    "title": "Fourier series and transforms",
+    "course": "Network Theory",
+    "pages": 49,
+    "bytes": 2655654
+  },
+  {
+    "slug": "coupling",
+    "filename": "network theory_mcc part 2026.pdf",
+    "title": "Magnetic coupling and networks",
+    "course": "Network Theory",
+    "pages": 68,
+    "bytes": 2549872
+  },
+  {
+    "slug": "ele2122-tutorial-3",
+    "filename": "ELE2122_Tutorial_3_09_Nov_2026.pdf",
+    "title": "Tutorial 3 \u00b7 Questions",
+    "course": "ELE2122",
+    "pages": 3,
+    "bytes": 249219
+  },
+  {
+    "slug": "ele2122-tutorial-3-solutions",
+    "filename": "ELE2122_Tutorial3_Solutions.pdf",
+    "title": "Tutorial 3 \u00b7 Solutions",
+    "course": "ELE2122",
+    "pages": 9,
+    "bytes": 332012
+  }
+]

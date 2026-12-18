@@ -1,0 +1,899 @@
+{
+  "phasors": {
+    "units": [
+      {
+        "title": "From a sinusoid to a complex amplitude",
+        "body": "A phasor is a compact description of one sinusoidal steady-state component. Choose cosine as the reference. The real part of a rotating complex exponential recovers the physical waveform; the imaginary part is a calculation aid. The JSS Fourier notes use peak harmonic amplitudes. If you use RMS instead, divide every sinusoidal peak amplitude by √2 and keep that convention throughout.",
+        "tex": "v(t)=V_m\\cos(\\omega t+\\phi)=\\Re\\{V_m e^{j\\phi}e^{j\\omega t}\\},\\qquad \\underline V_{\\rm rms}=\\frac{V_m}{\\sqrt2}e^{j\\phi}",
+        "doc": "fourier",
+        "page": 8
+      },
+      {
+        "title": "Why differentiation becomes multiplication by jω",
+        "body": "Differentiate the exponential representation. Every derivative contributes jω, so vL = L di/dt becomes VL = jωL I. Likewise iC = C dv/dt becomes IC = jωC V. These are steady-state impedances; they do not include startup or stored initial energy.",
+        "tex": "\\frac{d}{dt}e^{j\\omega t}=j\\omega e^{j\\omega t},\\qquad Z_R=R,\\quad Z_L=j\\omega L,\\quad Z_C=\\frac1{j\\omega C}=-\\frac j{\\omega C}",
+        "doc": "frequency",
+        "page": 7
+      },
+      {
+        "title": "Combine complex quantities before taking magnitudes",
+        "body": "KCL and KVL apply to phasors just as they apply to time-domain quantities, provided all phasors have the same frequency. Add real and imaginary parts separately; use atan2 to preserve the quadrant. At different harmonics, solve separate circuits and add their time-domain outputs.",
+        "tex": "Z=R+jX,\\quad |Z|=\\sqrt{R^2+X^2},\\quad \\angle Z=\\operatorname{atan2}(X,R),\\qquad \\underline I=\\frac{\\underline V}{Z}",
+        "doc": "fourier",
+        "page": 15
+      },
+      {
+        "title": "Power needs an RMS convention",
+        "body": "With passive sign convention, complex power separates average power P from reactive power Q. The complex conjugate is essential: it subtracts the current angle from the voltage angle. Positive Q corresponds to net inductive absorption; an ideal capacitor has negative Q.",
+        "tex": "S=\\underline V_{\\rm rms}\\underline I_{\\rm rms}^{*}=P+jQ,\\quad P=V_{\\rm rms}I_{\\rm rms}\\cos\\phi,\\quad Q=V_{\\rm rms}I_{\\rm rms}\\sin\\phi",
+        "doc": "fourier",
+        "page": 34
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read the fundamental of the JSS square wave",
+        "kind": "JSS example, developed step by step",
+        "statement": "The source on Fourier p. 15 switches between 0 V and 1 V with period 2 s. Find its fundamental phasor and the fundamental voltage across the 2 H inductor in series with 5 Ω.",
+        "steps": [
+          "The period gives ω₀ = π rad/s. The fundamental is (2/π) sin(πt) V.",
+          "Convert sine to cosine: sin(πt) = cos(πt − 90°), so the peak source phasor is (2/π)∠−90° V.",
+          "At this frequency the inductor impedance is j2π Ω. Divide the inductor impedance by the total impedance to obtain the voltage ratio.",
+          "The gain is about 0.7825 and its phase is +38.51°. Multiply amplitudes and add phase angles."
+        ],
+        "tex": "H(j\\pi)=\\frac{j2\\pi}{5+j2\\pi},\\qquad v_{L,1}(t)=\\frac4{\\sqrt{25+4\\pi^2}}\\sin\\!\\left(\\pi t+\\tan^{-1}\\frac5{2\\pi}\\right)\\ \\mathrm V",
+        "answer": "vL,1(t) ≈ 0.4981 sin(πt + 38.51°) V. This is only the fundamental, not the complete square-wave response.",
+        "doc": "fourier",
+        "page": 15
+      },
+      {
+        "title": "Convert coefficients into amplitude and phase",
+        "kind": "Companion example using the JSS coefficient convention",
+        "statement": "Write 3 cos(ωt) + 4 sin(ωt) as a single cosine and calculate its RMS value.",
+        "steps": [
+          "Use a − jb as the peak phasor when the expression is a cos(ωt) + b sin(ωt).",
+          "The magnitude is √(3² + 4²) = 5 and the phase is atan2(−4,3).",
+          "Divide the peak amplitude by √2 for RMS; do not divide the phase."
+        ],
+        "tex": "3\\cos\\omega t+4\\sin\\omega t=5\\cos(\\omega t-53.13^\\circ),\\qquad V_{\\rm rms}=\\frac5{\\sqrt2}",
+        "answer": "Peak phasor = 3 − j4 = 5∠−53.13° V; RMS = 3.536 V.",
+        "doc": "fourier",
+        "page": 8
+      }
+    ],
+    "figures": [
+      {
+        "caption": "JSS harmonic phasor convention: the sine coefficient enters the imaginary part with a minus sign.",
+        "doc": "fourier",
+        "page": 8
+      },
+      {
+        "caption": "JSS square-wave source and the actual 5 Ω–2 H series circuit; output is across the inductor.",
+        "doc": "fourier",
+        "page": 15
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why cannot phasors at ω and 3ω be added as one phasor?",
+        "answer": "They rotate at different angular frequencies. Solve each harmonic separately and superpose the time-domain signals."
+      },
+      {
+        "question": "For Z = 6 − j8 Ω and a 20∠0° V RMS source, find I.",
+        "answer": "Z = 10∠−53.13° Ω; I = 2∠+53.13° A RMS."
+      }
+    ],
+    "lab": "/transforms"
+  },
+  "laplace": {
+    "units": [
+      {
+        "title": "The transform, its convergence, and useful pairs",
+        "body": "The unilateral transform starts just before the switching instant so initial conditions at 0⁻ can be included. The complex frequency s = σ + jω contains both exponential decay or growth and sinusoidal oscillation. A formula must be used in a region where its defining integral converges.",
+        "tex": "F(s)=\\int_{0^-}^{\\infty}f(t)e^{-st}\\,dt,\\quad \\mathcal L\\{1\\}=\\frac1s,\\quad \\mathcal L\\{e^{-at}\\}=\\frac1{s+a},\\quad \\mathcal L\\{\\sin bt\\}=\\frac b{s^2+b^2}",
+        "doc": "laplace",
+        "page": 3
+      },
+      {
+        "title": "Derive the initial-condition terms",
+        "body": "Integration by parts moves the derivative from f onto the exponential kernel. The lower boundary is −f(0⁻), while the upper boundary vanishes in the convergence region. Apply the rule again for a second derivative. Missing these terms removes the contribution from stored energy.",
+        "tex": "\\begin{aligned}\\mathcal L\\{f^{\\prime}\\}&=sF(s)-f(0^-)\\\\\\mathcal L\\{f^{\\prime\\prime}\\}&=s^2F(s)-sf(0^-)-f^{\\prime}(0^-)\\\\V_L(s)&=sLI(s)-Li(0^-)\\\\I_C(s)&=sCV(s)-Cv(0^-)\\end{aligned}",
+        "doc": "laplace",
+        "page": 33
+      },
+      {
+        "title": "Partial fractions turn one difficult inverse into simple inverses",
+        "body": "First divide polynomials if the numerator degree is not lower than the denominator degree. Use one constant numerator for each simple real pole, several terms for repeated poles, and a linear numerator for an irreducible quadratic. A real quadratic pair leads to exponentially weighted sine and cosine terms.",
+        "tex": "\\frac{N(s)}{(s+a)(s+b)}=\\frac A{s+a}+\\frac B{s+b},\\quad \\mathcal L^{-1}\\!\\left\\{\\frac1{(s+a)^2}\\right\\}=te^{-at},\\quad \\mathcal L^{-1}\\!\\left\\{\\frac b{(s+a)^2+b^2}\\right\\}=e^{-at}\\sin bt",
+        "doc": "laplace",
+        "page": 26
+      },
+      {
+        "title": "Time multiplication and delayed waveforms",
+        "body": "Differentiating F(s) under its integral brings down −t. A delayed waveform needs both its shifted argument and its step function: f(t−T)u(t−T) transforms to e⁻ˢᵀF(s). Merely multiplying f(t) by a delayed step does not generally produce that same expression.",
+        "tex": "\\mathcal L\\{t^n f(t)\\}=(-1)^n\\frac{d^nF}{ds^n},\\qquad \\mathcal L\\{f(t-T)u(t-T)\\}=e^{-sT}F(s)",
+        "doc": "laplace",
+        "page": 9
+      }
+    ],
+    "examples": [
+      {
+        "title": "Example 4: invert each term",
+        "kind": "JSS Example 4",
+        "statement": "Find the inverse of F(s) = 3/s − 5/(s+1) + 6/(s²+4).",
+        "steps": [
+          "Use linearity to invert the three fractions separately.",
+          "The first two terms give 3 and −5e⁻ᵗ.",
+          "Match the sine pair b/(s²+b²): here b = 2, so 6/(s²+4) is three times the transform of sin(2t).",
+          "Check f(0⁺) = −2 using lim sF(s) as s → ∞. A final value does not exist because the sinusoidal term persists."
+        ],
+        "tex": "\\boxed{f(t)=\\left(3-5e^{-t}+3\\sin 2t\\right)u(t)}",
+        "answer": "f(t) = (3 − 5e⁻ᵗ + 3 sin 2t)u(t).",
+        "doc": "laplace",
+        "page": 25
+      },
+      {
+        "title": "Example 5: find the residues",
+        "kind": "JSS Example 5",
+        "statement": "Invert (s²+12)/[s(s+2)(s+3)].",
+        "steps": [
+          "Assume A/s + B/(s+2) + C/(s+3). Multiply through by the common denominator.",
+          "Set s = 0: A = 12/(2×3) = 2.",
+          "Set s = −2: B = 16/[−2×1] = −8. Set s = −3: C = 21/[−3×−1] = 7.",
+          "Invert the terms and verify the initial value 2 − 8 + 7 = 1. The final value is 2 because the remaining exponentials decay."
+        ],
+        "tex": "\\begin{aligned}F(s)&=\\frac2s-\\frac8{s+2}+\\frac7{s+3}\\\\\\boxed{f(t)}&=\\boxed{(2-8e^{-2t}+7e^{-3t})u(t)}\\end{aligned}",
+        "answer": "f(0⁺) = 1; f(∞) = 2.",
+        "doc": "laplace",
+        "page": 26
+      }
+    ],
+    "figures": [
+      {
+        "caption": "JSS s-domain inductor and capacitor equivalents, including the sources representing initial energy.",
+        "doc": "laplace",
+        "page": 34
+      },
+      {
+        "caption": "Original JSS inverse-transform question and solution.",
+        "doc": "laplace",
+        "page": 25
+      },
+      {
+        "caption": "Original JSS partial-fraction example; the residues are derived above.",
+        "doc": "laplace",
+        "page": 26
+      }
+    ],
+    "questions": [
+      {
+        "question": "Find L{t e⁻²ᵗ}.",
+        "answer": "1/(s+2)², with Re(s) > −2."
+      },
+      {
+        "question": "Can the final-value theorem be used on 1/(s²+4)?",
+        "answer": "No. The poles at ±j2 produce a sustained oscillation; the time-domain limit does not exist."
+      }
+    ],
+    "lab": "/transforms"
+  },
+  "transients": {
+    "units": [
+      {
+        "title": "Start with the state before and after switching",
+        "body": "The stored-energy variables are capacitor voltage and inductor current. Without an impulse, their values cannot jump. Other voltages and currents may change instantly. At DC steady state, an ideal capacitor is open and an ideal inductor is a short; use the pre-switch circuit to obtain the initial values.",
+        "tex": "v_C(0^+)=v_C(0^-),\\quad i_L(0^+)=i_L(0^-),\\qquad W_C=\\tfrac12Cv_C^2,\\quad W_L=\\tfrac12Li_L^2",
+        "doc": "laplace",
+        "page": 34
+      },
+      {
+        "title": "Derive the universal first-order response",
+        "body": "For a constant post-switch source, subtract the final value from the differential equation. The remaining error obeys a homogeneous first-order equation, so it decays exponentially. Rth is the resistance seen by the storage element in the post-switch circuit; retain dependent sources and use a test source when necessary.",
+        "tex": "\\tau\\frac{dx}{dt}+x=x_\\infty\\ \\Longrightarrow\\ \\frac{d(x-x_\\infty)}{x-x_\\infty}=-\\frac{dt}{\\tau}\\ \\Longrightarrow\\ \\boxed{x(t)=x_\\infty+(x_0-x_\\infty)e^{-t/\\tau}},\\quad \\tau_{RC}=R_{\\rm th}C,\\quad \\tau_{RL}=\\frac L{R_{\\rm th}}",
+        "doc": "laplace",
+        "page": 46
+      },
+      {
+        "title": "Two state variables require two initial conditions",
+        "body": "For the series RLC loop, KVL determines the initial derivative once the source, current and capacitor voltage are known. Specifying current alone is insufficient for a second-order solution. Keep the capacitor polarity consistent with the direction of the loop current.",
+        "tex": "L\\frac{di}{dt}+Ri+v_C=v_s,\\qquad \\dot i(0^+)=\\frac{v_s(0^+)-Ri(0^+)-v_C(0^+)}L,\\qquad \\dot v_C(0^+)=\\frac{i(0^+)}C",
+        "doc": "damping",
+        "page": 2
+      },
+      {
+        "title": "Impulse sources are the exception to continuity",
+        "body": "Integrate iC = C dvC/dt across an infinitesimal interval containing an impulse. Finite resistor currents contribute zero net charge in that limit, but an impulse of area Q adds charge Q. Similarly an inductor voltage impulse of area Λ changes its current by Λ/L. The δ coefficient has units of charge for a current impulse.",
+        "tex": "C\\big[v_C(0^+)-v_C(0^-)\\big]=\\int_{0^-}^{0^+}i_C(t)\\,dt=Q,\\qquad L\\big[i_L(0^+)-i_L(0^-)\\big]=\\int_{0^-}^{0^+}v_L(t)\\,dt",
+        "doc": "laplace",
+        "page": 41
+      }
+    ],
+    "examples": [
+      {
+        "title": "Example 9: switching an RL circuit",
+        "kind": "JSS Example 9, symbolic solution",
+        "statement": "In the source circuit on p. 46, the inductor current is I₀ before switching. At t = 0 it is connected to the constant voltage V₀ through R. Find i(t).",
+        "steps": [
+          "Continuity gives i(0⁺) = I₀ because no voltage impulse is applied.",
+          "The post-switch KVL equation is L di/dt + Ri = V₀. The final DC current is V₀/R.",
+          "Transform using L[sI(s) − I₀] + RI(s) = V₀/s.",
+          "Separate the forced DC term and the decaying term, then invert. Verify i(0⁺) and i(∞)."
+        ],
+        "tex": "I(s)=\\frac{V_0/s+LI_0}{Ls+R},\\qquad \\boxed{i(t)=\\frac{V_0}R+\\left(I_0-\\frac{V_0}R\\right)e^{-Rt/L}},\\quad t\\ge0",
+        "answer": "i(0⁺) = I₀, i(∞) = V₀/R, and τ = L/R.",
+        "doc": "laplace",
+        "page": 46
+      },
+      {
+        "title": "Example 8: the impulse changes capacitor voltage",
+        "kind": "JSS Example 8, with the impulse made explicit",
+        "statement": "On p. 41, C = 0.1 F, two resistors are 10 Ω, the voltage source is 10e⁻ᵗu(t) V, and the injected current is 2δ(t) A. Interpret the stated 5 V initial voltage as vC(0⁻).",
+        "steps": [
+          "The impulse injects 2 C of charge. Its voltage jump is 2/0.1 = 20 V, so vC(0⁺) = 25 V.",
+          "For t > 0 the impulse has ended. KCL gives 0.1dv/dt + v/10 + (v−10e⁻ᵗ)/10 = 0.",
+          "Divide by 0.1: dv/dt + 2v = 10e⁻ᵗ. A particular solution is 10e⁻ᵗ.",
+          "The homogeneous term is Ke⁻²ᵗ. Enforce 25 = 10 + K, giving K = 15. If 5 V were specified at 0⁺ instead, the homogeneous coefficient would be −5; the timing of the initial value matters."
+        ],
+        "tex": "\\begin{aligned}V(s)&=\\frac{10}{(s+1)(s+2)}+\\frac{25}{s+2}\\\\&=\\frac{10}{s+1}+\\frac{15}{s+2}\\\\\\boxed{v_C(t)}&=\\boxed{10e^{-t}+15e^{-2t}\\ \\mathrm V\\quad(t>0)}\\end{aligned}",
+        "answer": "vC(0⁺) = 25 V and vC(∞) = 0 V, when the 5 V condition is at 0⁻.",
+        "doc": "laplace",
+        "page": 41
+      }
+    ],
+    "figures": [
+      {
+        "caption": "Original JSS switched RL circuit and its s-domain equivalent.",
+        "doc": "laplace",
+        "page": 46
+      },
+      {
+        "caption": "Original JSS circuit with an impulse current source. Notice the current arrow and capacitor polarity.",
+        "doc": "laplace",
+        "page": 41
+      }
+    ],
+    "questions": [
+      {
+        "question": "For R = 20 Ω, L = 0.5 H, V₀ = 10 V and I₀ = 1 A, find i(t).",
+        "answer": "i(t) = 0.5 + 0.5e⁻⁴⁰ᵗ A; τ = 25 ms."
+      },
+      {
+        "question": "How long does a first-order error take to fall below 1% of its initial magnitude?",
+        "answer": "t > τ ln(100) ≈ 4.605τ."
+      }
+    ],
+    "lab": "/rlc-lab"
+  },
+  "resonance": {
+    "units": [
+      {
+        "title": "Resonance is a cancellation of reactance",
+        "body": "In a series RLC circuit, the inductor and capacitor reactances have opposite signs. At resonance they cancel, leaving a purely resistive input impedance. The source current is then maximum for a fixed source amplitude. This statement applies to the series current, not to every possible output voltage.",
+        "tex": "Z(j\\omega)=R+j\\left(\\omega L-\\frac1{\\omega C}\\right),\\qquad \\omega_0L=\\frac1{\\omega_0C}\\ \\Longrightarrow\\ \\boxed{\\omega_0=\\frac1{\\sqrt{LC}}},\\quad f_0=\\frac{\\omega_0}{2\\pi}",
+        "doc": "networks",
+        "page": 99
+      },
+      {
+        "title": "Derive the half-power frequencies and bandwidth",
+        "body": "Resistor power is proportional to current magnitude squared. At the half-power frequencies the current is its resonant value divided by √2; hence the reactance magnitude equals R. Solve the two resulting quadratics and retain the positive roots. These formulas assume constant ideal R, L and C.",
+        "tex": "\\begin{aligned}\\left|\\omega L-\\frac1{\\omega C}\\right|&=R\\\\\\omega_1&=\\sqrt{\\omega_0^2+\\left(\\frac R{2L}\\right)^2}-\\frac R{2L}\\\\\\omega_2&=\\sqrt{\\omega_0^2+\\left(\\frac R{2L}\\right)^2}+\\frac R{2L}\\\\B_\\omega&=\\omega_2-\\omega_1=\\frac RL,\\quad \\omega_1\\omega_2=\\omega_0^2\\end{aligned}",
+        "doc": "networks",
+        "page": 101
+      },
+      {
+        "title": "Quality factor connects frequency response to damping",
+        "body": "For a series circuit, larger resistance increases bandwidth and reduces Q. Q also equals the voltage magnification across L or C at resonance for the ideal series loop. Large reactive voltages do not imply extra real power: the reactive energies exchange while the resistor dissipates energy.",
+        "tex": "Q=\\frac{\\omega_0L}R=\\frac1{\\omega_0CR}=\\frac{\\omega_0}{B_\\omega},\\quad \\alpha=\\frac R{2L},\\quad \\zeta=\\frac\\alpha{\\omega_0}=\\frac1{2Q},\\quad |V_L(\\omega_0)|=|V_C(\\omega_0)|=Q|V_s|",
+        "doc": "networks",
+        "page": 101
+      },
+      {
+        "title": "Natural frequency, ringing frequency, and a voltage peak differ",
+        "body": "The poles of a series RLC system are −α ± √(α²−ω₀²). An underdamped response rings at ωd, below ω₀. A capacitor-voltage low-pass magnitude peak exists only when ζ < 1/√2; its frequency is lower still. Critical damping at ζ = 1 removes the oscillatory poles.",
+        "tex": "\\omega_d=\\omega_0\\sqrt{1-\\zeta^2},\\qquad H_C(s)=\\frac{\\omega_0^2}{s^2+2\\zeta\\omega_0s+\\omega_0^2},\\qquad \\omega_{\\rm peak}=\\omega_0\\sqrt{1-2\\zeta^2}\\quad(\\zeta<1/\\sqrt2)",
+        "doc": "damping",
+        "page": 6
+      }
+    ],
+    "examples": [
+      {
+        "title": "Calculate selectivity from the JSS series circuit",
+        "kind": "Companion calculation using the JSS p. 99 topology",
+        "statement": "Use R = 10 Ω, L = 0.1 H, C = 100 μF and a 10 V RMS source.",
+        "steps": [
+          "The LC product is 10⁻⁵ s², so ω₀ = √100000 = 316.23 rad/s.",
+          "The bandwidth is R/L = 100 rad/s and Q = ω₀L/R = 3.162.",
+          "Use α = 50 s⁻¹ in the half-power expressions. Do not simply subtract and add B/2 to ω₀; that is only a narrowband approximation.",
+          "At resonance the current is Vs/R = 1 A RMS. The inductor and capacitor each carry a reactive voltage of about 31.62 V RMS."
+        ],
+        "tex": "\\omega_{1,2}=\\sqrt{100000+2500}\\mp50,\\quad \\boxed{\\omega_1=270.16,\\ \\omega_2=370.16\\ \\mathrm{rad/s}},\\quad P_{\\max}=\\frac{10^2}{10}=10\\ \\mathrm W",
+        "answer": "f₀ ≈ 50.33 Hz; bandwidth ≈ 15.92 Hz; half-power resistor power = 5 W.",
+        "doc": "networks",
+        "page": 99
+      },
+      {
+        "title": "Recover the critically damped response",
+        "kind": "Companion derivation of the JSS critical-damping form",
+        "statement": "For a source-free series circuit with L = 1 H, C = 0.01 F and R = 20 Ω, take vC(0) = 0 V and i(0) = 0.1 A in the capacitor charging direction.",
+        "steps": [
+          "ω₀ = 10 rad/s and α = 10 s⁻¹, so the repeated pole is −10 s⁻¹.",
+          "Use vC(t) = (A+Bt)e⁻¹⁰ᵗ. The initial voltage gives A = 0.",
+          "The initial derivative is i(0)/C = 10 V/s, so B = 10 V/s.",
+          "Differentiate the result and multiply by C to check i(0) = 0.1 A. The voltage reaches its maximum at t = 1/α."
+        ],
+        "tex": "\\boxed{v_C(t)=10te^{-10t}\\ \\mathrm V},\\qquad i(t)=0.1(1-10t)e^{-10t}\\ \\mathrm A",
+        "answer": "vC peaks at t = 0.1 s with vC = e⁻¹ ≈ 0.3679 V, then returns to zero without oscillation.",
+        "doc": "damping",
+        "page": 8
+      }
+    ],
+    "figures": [
+      {
+        "caption": "JSS series resonance circuit and the input impedance used in the derivation.",
+        "doc": "networks",
+        "page": 99
+      },
+      {
+        "caption": "JSS current resonance curve with the two half-power frequencies and bandwidth.",
+        "doc": "networks",
+        "page": 101
+      },
+      {
+        "caption": "JSS critically damped natural-response form and its characteristic pulse shape.",
+        "doc": "damping",
+        "page": 8
+      }
+    ],
+    "questions": [
+      {
+        "question": "Does ζ = 0.8 produce ringing? Does its capacitor low-pass response have a resonance peak?",
+        "answer": "The poles are underdamped, so the natural response can ring. There is no low-pass magnitude peak because 0.8 > 1/√2."
+      },
+      {
+        "question": "If series R doubles while L and C stay fixed, what changes?",
+        "answer": "ω₀ stays fixed, bandwidth and damping ratio double, and Q halves."
+      }
+    ],
+    "lab": "/rlc-lab"
+  },
+  "filters": {
+    "units": [
+      {
+        "title": "Derive passive RC low-pass and high-pass responses",
+        "body": "Use the impedance of the component across which the output is measured as the voltage-divider numerator. Output across C gives low-pass; output across R in the series C–R circuit gives high-pass. These ideal formulas assume a zero-impedance source and no additional output load.",
+        "tex": "H_{LP}(s)=\\frac{1/(sC)}{R+1/(sC)}=\\frac1{1+sRC},\\qquad H_{HP}(s)=\\frac R{R+1/(sC)}=\\frac{sRC}{1+sRC},\\qquad \\omega_c=\\frac1{RC}",
+        "doc": "networks",
+        "page": 112
+      },
+      {
+        "title": "A single RLC network can provide several filter outputs",
+        "body": "The same series current flows through R, L and C, but the measured output determines the response. Across R the result is band-pass. Across the combined series LC pair it is band-stop: at resonance the opposite reactive voltages cancel. Do not apply the series formulas to a parallel topology.",
+        "tex": "\\begin{aligned}D(s)&=LCs^2+RCs+1\\\\H_R(s)&=\\frac{RCs}{D(s)},\\quad H_C(s)=\\frac1{D(s)},\\quad H_L(s)=\\frac{LCs^2}{D(s)}\\\\H_{LC}(s)&=\\frac{LCs^2+1}{D(s)}\\end{aligned}",
+        "doc": "networks",
+        "page": 114
+      },
+      {
+        "title": "Active low-pass: gain and corner use different resistor combinations",
+        "body": "For the ideal inverting amplifier, the summing node is at virtual ground and the input current flows through the feedback impedance. With Rf in parallel with Cf, feedback impedance falls as frequency rises. Ri sets the gain together with Rf; the pole depends on RfCf. In a real build, check supply rails, output swing, gain-bandwidth and loading.",
+        "tex": "\\begin{aligned}H(s)&=-\\frac{Z_f}{Z_i},\\quad Z_i=R_i,\\quad Z_f=R_f\\parallel\\frac1{sC_f}=\\frac{R_f}{1+sR_fC_f}\\\\\\boxed{H_{LP}(s)}&=\\boxed{-\\frac{R_f/R_i}{1+sR_fC_f}},\\quad f_c=\\frac1{2\\pi R_fC_f}\\end{aligned}",
+        "doc": "networks",
+        "page": 121
+      },
+      {
+        "title": "Active high-pass: put the capacitor in the input path",
+        "body": "The JSS high-pass circuit uses a series input capacitor and resistor with resistive feedback. At DC the input capacitor blocks the signal. At sufficiently high frequency, its impedance becomes small and the inverting amplifier tends to gain −Rf/Ri. The minus sign is an inversion, not a negative magnitude.",
+        "tex": "H_{HP}(s)=-\\frac{R_f}{R_i+1/(sC_i)}=-\\frac{R_f}{R_i}\\frac{sR_iC_i}{1+sR_iC_i},\\quad f_c=\\frac1{2\\pi R_iC_i}",
+        "doc": "networks",
+        "page": 122
+      }
+    ],
+    "examples": [
+      {
+        "title": "Design the JSS 500 Hz active low-pass filter",
+        "kind": "JSS design example, pp. 131–132",
+        "statement": "Design an inverting active low-pass filter with DC gain magnitude 4 and corner frequency 500 Hz. Choose Cf = 0.2 μF as in the source.",
+        "steps": [
+          "Use fc = 1/(2πRfCf) to determine the feedback resistor first.",
+          "Rf = 1/[2π×500×0.2×10⁻⁶] = 1591.55 Ω.",
+          "The gain condition is Rf/Ri = 4, so Ri = 397.89 Ω. The signed DC gain is −4.",
+          "Following the rounded values in the source, choose Rf = 1.6 kΩ and Ri = 400 Ω. Recalculate the actual corner instead of claiming it is exactly 500 Hz."
+        ],
+        "tex": "R_f=\\frac1{2\\pi(500)(0.2\\times10^{-6})},\\quad R_i=\\frac{R_f}4,\\qquad H(s)=-\\frac4{1+0.00032s}",
+        "answer": "With 1.6 kΩ, 400 Ω and 0.2 μF: DC gain = −4; fc ≈ 497.36 Hz. At fc, |H| = 2.828.",
+        "doc": "networks",
+        "page": 131
+      },
+      {
+        "title": "Explain the notch in the JSS band-stop circuit",
+        "kind": "JSS circuit, symbolic worked example",
+        "statement": "For the series R feeding a series LC branch to ground on p. 115, take the output across the complete LC branch. Derive its transfer function and check the three important frequency limits.",
+        "steps": [
+          "The output impedance is ZLC = sL + 1/(sC).",
+          "Apply the divider H = ZLC/(R+ZLC), then multiply numerator and denominator by sC.",
+          "At s = jω, the numerator becomes 1−ω²LC. It is zero at ω₀ = 1/√LC.",
+          "At zero frequency the capacitor blocks current; at very high frequency the inductor blocks current. In both limits, the resistor drop tends to zero and the output tends to the input."
+        ],
+        "tex": "\\boxed{H(s)=\\frac{LCs^2+1}{LCs^2+RCs+1}},\\qquad H(0)=1,\\quad H(j\\omega_0)=0,\\quad \\lim_{\\omega\\to\\infty}H(j\\omega)=1",
+        "answer": "The ideal circuit rejects the resonant frequency and passes both frequency extremes; losses limit the depth of a practical notch.",
+        "doc": "networks",
+        "page": 115
+      }
+    ],
+    "figures": [
+      {
+        "caption": "JSS passive high-pass wiring, transfer function and frequency response.",
+        "doc": "networks",
+        "page": 112
+      },
+      {
+        "caption": "JSS band-pass circuits; the series RLC example measures voltage across R.",
+        "doc": "networks",
+        "page": 114
+      },
+      {
+        "caption": "JSS band-stop circuit; the output spans both reactive components.",
+        "doc": "networks",
+        "page": 115
+      },
+      {
+        "caption": "JSS active low-pass schematic: the capacitor is in the feedback branch.",
+        "doc": "networks",
+        "page": 121
+      },
+      {
+        "caption": "JSS active high-pass schematic: the capacitor is in the input branch.",
+        "doc": "networks",
+        "page": 122
+      },
+      {
+        "caption": "Original JSS active-filter design problem; the component calculations are expanded above.",
+        "doc": "networks",
+        "page": 131
+      }
+    ],
+    "questions": [
+      {
+        "question": "In the inverting low-pass circuit, does changing Ri alone change the ideal corner frequency?",
+        "answer": "No. It changes −Rf/Ri, while the corner remains 1/(2πRfCf)."
+      },
+      {
+        "question": "Why is the cutoff gain not always −3 dB in absolute terms?",
+        "answer": "It is 3.0103 dB below the passband gain. A passband magnitude of 4 is 12.041 dB, so its cutoff level is about 9.031 dB."
+      }
+    ],
+    "lab": "/circuit-lab"
+  },
+  "two-ports": {
+    "units": [
+      {
+        "title": "Port variables and open-circuit impedance tests",
+        "body": "Choose both currents entering the network and both voltages measured from the upper terminal to the common reference. An open circuit imposes zero port current, not zero port voltage. The first column of Z is measured with port 2 open; the second with port 1 open.",
+        "tex": "\\begin{bmatrix}V_1\\\\V_2\\end{bmatrix}=\\begin{bmatrix}z_{11}&z_{12}\\\\z_{21}&z_{22}\\end{bmatrix}\\begin{bmatrix}I_1\\\\I_2\\end{bmatrix},\\quad z_{11}=\\left.\\frac{V_1}{I_1}\\right|_{I_2=0},\\quad z_{21}=\\left.\\frac{V_2}{I_1}\\right|_{I_2=0}",
+        "doc": "networks",
+        "page": 7
+      },
+      {
+        "title": "Admittance and hybrid parameters",
+        "body": "Y parameters use voltages as independent variables and are found with short-circuit tests. Y is the matrix inverse of Z, not an element-by-element reciprocal. Hybrid parameters mix current and voltage; therefore their entries have different units. Reciprocity implies z12 = z21 and h12 = −h21 with the stated current convention.",
+        "tex": "\\mathbf I=\\mathbf Y\\mathbf V,\\quad \\mathbf Y=\\mathbf Z^{-1},\\qquad \\begin{bmatrix}V_1\\\\I_2\\end{bmatrix}=\\begin{bmatrix}h_{11}&h_{12}\\\\h_{21}&h_{22}\\end{bmatrix}\\begin{bmatrix}I_1\\\\V_2\\end{bmatrix}",
+        "doc": "networks",
+        "page": 23
+      },
+      {
+        "title": "Attach a load without reversing the sign by accident",
+        "body": "The load current leaves the two-port, whereas I2 is defined entering it. Therefore V2 = −ZL I2. Substitute this relation into the second z equation, solve for I2/I1, then use the first equation to find input impedance. This is the bridge between a parameter table and an actual loaded circuit.",
+        "tex": "\\begin{aligned}V_2&=z_{21}I_1+z_{22}I_2=-Z_LI_2\\\\I_2&=-\\frac{z_{21}}{z_{22}+Z_L}I_1\\\\\\boxed{Z_{\\rm in}}&=\\boxed{z_{11}-\\frac{z_{12}z_{21}}{z_{22}+Z_L}}\\end{aligned}",
+        "doc": "networks",
+        "page": 7
+      },
+      {
+        "title": "Use transmission matrices for cascaded networks",
+        "body": "With I2 entering port 2, use −I2 in the transmission vector. This convention makes the output current of one stage equal the input current of the next, so matrix multiplication gives a cascade. Order matters: multiply matrices in the physical order from input to output.",
+        "tex": "\\begin{bmatrix}V_1\\\\I_1\\end{bmatrix}=\\begin{bmatrix}A&B\\\\C&D\\end{bmatrix}\\begin{bmatrix}V_2\\\\-I_2\\end{bmatrix},\\quad \\mathbf T_{\\rm series}=\\begin{bmatrix}1&Z\\\\0&1\\end{bmatrix},\\quad \\mathbf T_{\\rm shunt}=\\begin{bmatrix}1&0\\\\Y&1\\end{bmatrix}",
+        "doc": "networks",
+        "page": 7
+      }
+    ],
+    "examples": [
+      {
+        "title": "JSS practice: 4 Ω series and 3 Ω shunt",
+        "kind": "JSS practice problem, p. 7",
+        "statement": "Find the z parameters of the original L-shaped resistive network.",
+        "steps": [
+          "With I2 = 0, current I1 flows through both 4 Ω and 3 Ω. Thus V1 = 7I1 and V2 = 3I1.",
+          "With I1 = 0, no current flows through the 4 Ω resistor. The injected I2 flows through the 3 Ω shunt.",
+          "The two upper terminal voltages are then equal: V1 = V2 = 3I2.",
+          "Collect the four coefficients. Reciprocity is satisfied because z12 = z21, but the network is not symmetric because z11 ≠ z22."
+        ],
+        "tex": "\\boxed{\\mathbf Z=\\begin{bmatrix}7&3\\\\3&3\\end{bmatrix}\\ \\Omega},\\qquad \\mathbf Y=\\frac1{12}\\begin{bmatrix}3&-3\\\\-3&7\\end{bmatrix}\\ \\mathrm S",
+        "answer": "z11 = 7 Ω; z12 = z21 = z22 = 3 Ω.",
+        "doc": "networks",
+        "page": 7
+      },
+      {
+        "title": "Load the same JSS network with 6 Ω",
+        "kind": "Extension of the JSS p. 7 network",
+        "statement": "Connect a 6 Ω load at port 2. Find the input impedance and V2/V1 for an ideal input voltage source.",
+        "steps": [
+          "Use Zin = z11 − z12z21/(z22+RL). This gives 7−9/9 = 6 Ω.",
+          "The output relation is V2 = RL z21 I1/(z22+RL) = 2I1, while V1 = 6I1.",
+          "Check by circuit reduction: 3 Ω in parallel with 6 Ω is 2 Ω; adding the series 4 Ω gives 6 Ω.",
+          "The divider therefore gives output/input = 2/(4+2), consistent with the parameter method."
+        ],
+        "tex": "Z_{\\rm in}=7-\\frac{3\\times3}{3+6}=6\\ \\Omega,\\qquad \\boxed{\\frac{V_2}{V_1}=\\frac13}",
+        "answer": "Input impedance = 6 Ω; loaded voltage gain = 1/3.",
+        "doc": "networks",
+        "page": 7
+      }
+    ],
+    "figures": [
+      {
+        "caption": "Original JSS two-port practice diagram. The upper solution belongs to the preceding example; the 4 Ω–3 Ω practice circuit is the lower figure.",
+        "doc": "networks",
+        "page": 7
+      }
+    ],
+    "questions": [
+      {
+        "question": "Is an open output port described by V2 = 0 or I2 = 0?",
+        "answer": "I2 = 0. Its open-circuit voltage may be nonzero."
+      },
+      {
+        "question": "What are the units of A, B, C and D?",
+        "answer": "A and D are dimensionless; B is in Ω; C is in S."
+      }
+    ],
+    "lab": "/study-notes/course/networks"
+  },
+  "frequency-response": {
+    "units": [
+      {
+        "title": "Go from a transfer function to a measurable waveform",
+        "body": "For a stable LTI system, evaluate the transfer function on the imaginary axis to find sinusoidal steady-state response. Multiplication by H changes amplitude and phase while preserving frequency. This applies after startup transients decay; unstable systems do not generally settle to this response.",
+        "tex": "v_i(t)=V_m\\cos\\omega t\\quad\\Longrightarrow\\quad v_o(t)=V_m|H(j\\omega)|\\cos\\!\\left(\\omega t+\\arg H(j\\omega)\\right)",
+        "doc": "frequency",
+        "page": 2
+      },
+      {
+        "title": "Derive RC gain and phase from the complex divider",
+        "body": "The JSS RC low-pass circuit has output across C. Multiply the complex fraction by the denominator conjugate if you want its real and imaginary parts. The phase is negative because the denominator has positive phase and the numerator is real.",
+        "tex": "\\begin{aligned}H(j\\omega)&=\\frac1{1+j\\omega RC}=\\frac{1-j\\omega RC}{1+(\\omega RC)^2}\\\\|H|&=\\frac1{\\sqrt{1+(\\omega RC)^2}},\\quad \\phi=-\\tan^{-1}(\\omega RC)\\\\G_{\\rm dB}&=-10\\log_{10}\\!\\left[1+(\\omega RC)^2\\right]\\end{aligned}",
+        "doc": "frequency",
+        "page": 7
+      },
+      {
+        "title": "Transfer-function units depend on the chosen input and output",
+        "body": "Voltage gain and current gain are dimensionless. Transimpedance Vout/Iin is measured in ohms and transadmittance Iout/Vin is measured in siemens. A logarithm requires a dimensionless argument: for an impedance plot state a reference such as 1 Ω, instead of silently treating the impedance as voltage gain.",
+        "tex": "H_v=\\frac{V_o}{V_i},\\quad H_i=\\frac{I_o}{I_i},\\quad Z_t=\\frac{V_o}{I_i},\\quad Y_t=\\frac{I_o}{V_i},\\qquad G_Z=20\\log_{10}\\left|\\frac{Z_t}{1\\ \\Omega}\\right|",
+        "doc": "frequency",
+        "page": 4
+      },
+      {
+        "title": "Decibels and half power",
+        "body": "An amplitude ratio uses 20 log10 because power is proportional to the square of amplitude when the same resistance or impedance reference applies. In general, a power ratio uses 10 log10. Do not infer equal power from equal voltage if the impedances differ.",
+        "tex": "G_A=20\\log_{10}\\!\\left(\\frac{A_o}{A_i}\\right),\\quad G_P=10\\log_{10}\\!\\left(\\frac{P_o}{P_i}\\right),\\quad 20\\log_{10}(1/\\sqrt2)=-3.0103\\ \\mathrm{dB}",
+        "doc": "frequency",
+        "page": 19
+      }
+    ],
+    "examples": [
+      {
+        "title": "JSS RC circuit at three normalized frequencies",
+        "kind": "Companion numerical example for JSS p. 7",
+        "statement": "Take R = 1 kΩ and C = 1 μF in the JSS RC topology. Apply 2 cos(ωt) V and compare 100, 1000 and 10000 rad/s.",
+        "steps": [
+          "RC = 0.001 s and ωc = 1000 rad/s. Form x = ωRC, giving x = 0.1, 1 and 10.",
+          "Calculate the three gains: 1/√1.01, 1/√2 and 1/√101.",
+          "Multiply each gain by the 2 V peak input amplitude; do not change frequency.",
+          "Compute phase using −atan(x). The output lags more as frequency increases."
+        ],
+        "tex": "\\begin{array}{c|c|c|c}\\omega\\ (\\mathrm{rad/s})&|H|&\\phi&V_{o,\\rm peak}\\ (\\mathrm V)\\\\100&0.9950&-5.71^\\circ&1.9901\\\\1000&0.7071&-45^\\circ&1.4142\\\\10000&0.09950&-84.29^\\circ&0.1990\\end{array}",
+        "answer": "At cutoff: vo(t) = 1.4142 cos(1000t − 45°) V.",
+        "doc": "frequency",
+        "page": 7
+      },
+      {
+        "title": "Practice 14.2: derive the actual driving-point impedance",
+        "kind": "JSS practice problem, recomputed from its printed components",
+        "statement": "The circuit has a 10 Ω resistor in series with 50 mF, in parallel with a 6 Ω resistor in series with 2 H. Find Vo(s)/Ii(s).",
+        "steps": [
+          "The RC branch impedance is 10 + 1/(0.05s) = 10(s+2)/s Ω.",
+          "The RL branch impedance is 6 + 2s = 2(s+3) Ω.",
+          "Combine the branches using ZA ZB/(ZA+ZB) and collect polynomial terms.",
+          "The denominator from the shown components is s²+8s+10. The printed denominator s²+10s+10 is inconsistent with both the circuit and the printed pole values."
+        ],
+        "tex": "\\begin{aligned}Z(s)&=\\frac{[10(s+2)/s][2(s+3)]}{10(s+2)/s+2(s+3)}\\\\&=\\boxed{\\frac{10(s+2)(s+3)}{s^2+8s+10}\\ \\Omega}\\\\p_{1,2}&=-4\\pm\\sqrt6\\end{aligned}",
+        "answer": "Zeros: −2, −3 s⁻¹; poles: −1.5505, −6.4495 s⁻¹. DC impedance = 6 Ω; high-frequency limit = 10 Ω.",
+        "doc": "frequency",
+        "page": 11
+      }
+    ],
+    "figures": [
+      {
+        "caption": "Original JSS RC voltage-divider circuit in time and frequency domains.",
+        "doc": "frequency",
+        "page": 7
+      },
+      {
+        "caption": "Original Practice 14.2. The denominator typo is identified explicitly in the worked solution.",
+        "doc": "frequency",
+        "page": 11
+      },
+      {
+        "caption": "JSS amplitude-ratio to decibel reference table.",
+        "doc": "frequency",
+        "page": 19
+      }
+    ],
+    "questions": [
+      {
+        "question": "An amplitude ratio is 0.1. What is its gain in dB?",
+        "answer": "20 log10(0.1) = −20 dB."
+      },
+      {
+        "question": "What input/output choice makes the units of a transfer function ohms?",
+        "answer": "Voltage output divided by current input: transimpedance or a driving-point impedance."
+      }
+    ],
+    "lab": "/#bode"
+  },
+  "bode-plots": {
+    "units": [
+      {
+        "title": "Normalization separates vertical gain from corner locations",
+        "body": "Rewrite each finite first-order factor as a constant times (1+s/ωb). Collect all extracted constants before plotting. Products become sums under logarithms and phase angles add, which is why individual factor lines can be combined.",
+        "tex": "H(s)=K s^m\\frac{\\prod_k(1+s/\\omega_{z,k})}{\\prod_\\ell(1+s/\\omega_{p,\\ell})},\\quad 20\\log_{10}|H|=20\\log_{10}|K|+20m\\log_{10}\\omega+\\sum G_z-\\sum G_p",
+        "doc": "frequency",
+        "page": 21
+      },
+      {
+        "title": "The exact curve explains the straight-line rules",
+        "body": "For a first-order zero, magnitude is √(1+x²) and phase is atan(x), where x = ω/ωb. At x ≪ 1 the gain tends to 0 dB; at x ≫ 1 it tends to 20 log10(x). The pole has the opposite contributions. At the corner each factor differs from its magnitude asymptote by 3.0103 dB.",
+        "tex": "G_z=10\\log_{10}(1+x^2),\\quad \\phi_z=\\tan^{-1}x,\\qquad G_p=-10\\log_{10}(1+x^2),\\quad \\phi_p=-\\tan^{-1}x",
+        "doc": "frequency",
+        "page": 35
+      },
+      {
+        "title": "Build a continuous sketch and keep phase ramps separate",
+        "body": "An asymptote must start each new segment at the previous segment’s endpoint. A decade multiplies frequency by ten; an octave multiplies it by two. First-order phase ramps extend from 0.1ωb to 10ωb, while magnitude slope changes occur at ωb. Repeated poles repeat both contributions.",
+        "tex": "G(\\omega_2)=G(\\omega_1)+m_{\\rm dB/dec}\\log_{10}\\frac{\\omega_2}{\\omega_1},\\qquad \\phi_p\\approx\\begin{cases}0&\\omega\\le0.1\\omega_p\\\\-45^\\circ\\log_{10}(10\\omega/\\omega_p)&0.1\\omega_p<\\omega<10\\omega_p\\\\-90^\\circ&\\omega\\ge10\\omega_p\\end{cases}",
+        "doc": "frequency",
+        "page": 36
+      },
+      {
+        "title": "Check relative degree and physical interpretation",
+        "body": "At high frequency the numerator degree minus the denominator degree sets the asymptotic magnitude slope. An origin zero contributes +90° before finite-pole phase shifts are included. A transfer function with numerator degree greater than denominator degree has unbounded high-frequency gain; treat it as a mathematical or limited-band model, not an unlimited physical amplifier.",
+        "tex": "m_\\infty=20(n_z-n_p)\\ \\mathrm{dB/decade},\\qquad \\phi(\\omega)=\\arg K+90^\\circ m+\\sum_k\\tan^{-1}\\frac\\omega{\\omega_{z,k}}-\\sum_\\ell\\tan^{-1}\\frac\\omega{\\omega_{p,\\ell}}",
+        "doc": "frequency",
+        "page": 47
+      }
+    ],
+    "examples": [
+      {
+        "title": "Check the exact value behind the JSS p. 35 sketch",
+        "kind": "JSS p. 35–36 example, exact-value extension",
+        "statement": "For H(s) = 50s/[(s+4)(s+10)²], calculate the exact response at ω = 10 rad/s and compare it with the asymptote.",
+        "steps": [
+          "Normalization gives K = 50/(4×100) = 1/8, with an origin zero, a pole at 4 and a double pole at 10 rad/s.",
+          "At ω = 10, the numerator magnitude is 500. The denominator magnitude is √116 × 200.",
+          "The exact phase is 90° − atan(10/4) − 2atan(10/10).",
+          "The magnitude asymptote is flat at −6.0206 dB from 4 to 10 rad/s. Its difference from the exact curve is expected near the corners."
+        ],
+        "tex": "|H(j10)|=\\frac{500}{200\\sqrt{116}}\\approx0.23212,\\qquad G\\approx-12.686\\ \\mathrm{dB},\\qquad \\phi=-68.20^\\circ",
+        "answer": "Exact: about −12.69 dB and −68.20°. Magnitude asymptote: −6.02 dB.",
+        "doc": "frequency",
+        "page": 35
+      },
+      {
+        "title": "JSS p. 47: two zeros and one pole",
+        "kind": "JSS Bode-sketch question",
+        "statement": "Sketch H(s) = 5(s+2)(s+20)/(s+10).",
+        "steps": [
+          "Factor the constants: K = 5×2×20/10 = 20. The low-frequency level is 20log10(20) = 26.0206 dB.",
+          "Sort the corners: zero at 2, pole at 10, zero at 20 rad/s. The successive slopes are 0, +20, 0 and +20 dB/decade.",
+          "From 2 to 10 rad/s the gain rises by 20log10(5) = 13.9794 dB, reaching 40 dB. It stays at 40 dB until 20 rad/s.",
+          "Add the phase contributions. It begins near 0° and approaches +90°. Above 20 rad/s the ideal model grows without bound."
+        ],
+        "tex": "H(s)=20\\frac{(1+s/2)(1+s/20)}{1+s/10},\\quad \\phi=\\tan^{-1}(\\omega/2)+\\tan^{-1}(\\omega/20)-\\tan^{-1}(\\omega/10)",
+        "answer": "Asymptote: 26.02 dB below 2; 40 dB from 10 to 20; 60 dB at 200 rad/s.",
+        "doc": "frequency",
+        "page": 47
+      }
+    ],
+    "figures": [
+      {
+        "caption": "JSS magnitude sketch with the separate factor contributions and the combined asymptote.",
+        "doc": "frequency",
+        "page": 35
+      },
+      {
+        "caption": "Matching JSS phase sketch on the same logarithmic frequency scale.",
+        "doc": "frequency",
+        "page": 36
+      },
+      {
+        "caption": "Original JSS two-zero, one-pole sketch question.",
+        "doc": "frequency",
+        "page": 47
+      }
+    ],
+    "questions": [
+      {
+        "question": "A triple real pole is crossed. By how much does the magnitude slope change?",
+        "answer": "−60 dB/decade, and its total phase contribution tends to −270°."
+      },
+      {
+        "question": "Where does the phase ramp for a pole at 50 rad/s begin and end?",
+        "answer": "It begins at 5 rad/s and ends at 500 rad/s; it reaches −45° at 50 rad/s."
+      }
+    ],
+    "lab": "/#bode"
+  },
+  "fourier": {
+    "units": [
+      {
+        "title": "Choose a coefficient convention before integrating",
+        "body": "The JSS document writes the DC term as a₀ rather than a₀/2. With that convention a₀ is the mean. Orthogonality makes each sine or cosine coefficient independent of the other harmonics. The interval can be any full period, provided the waveform is described correctly on it.",
+        "tex": "f(t)=a_0+\\sum_{n=1}^{\\infty}\\left[a_n\\cos(n\\omega_0t)+b_n\\sin(n\\omega_0t)\\right],\\quad \\omega_0=\\frac{2\\pi}T,\\quad a_0=\\frac1T\\int_T f(t)dt,\\quad a_n=\\frac2T\\int_T f(t)\\cos(n\\omega_0t)dt,\\quad b_n=\\frac2T\\int_T f(t)\\sin(n\\omega_0t)dt",
+        "doc": "fourier",
+        "page": 8
+      },
+      {
+        "title": "Symmetry reduces the work",
+        "body": "An even waveform has zero sine coefficients; an odd waveform has zero mean and zero cosine coefficients. Half-wave antisymmetry removes even harmonics. For a unipolar waveform, apply symmetry to the waveform after subtracting its mean; do not incorrectly call the original signal odd.",
+        "tex": "f(-t)=f(t)\\Rightarrow b_n=0,\\quad f(-t)=-f(t)\\Rightarrow a_0=a_n=0,\\quad f(t+T/2)=-f(t)\\Rightarrow a_{2n}=b_{2n}=0",
+        "doc": "fourier",
+        "page": 15
+      },
+      {
+        "title": "Pass each harmonic through the circuit separately",
+        "body": "An LTI circuit gives each harmonic a different complex gain. Evaluate H at nω₀, multiply the nth amplitude by |H|, and add its phase. The DC term uses H(0). This is why applying one common phase shift to an entire square wave is generally wrong.",
+        "tex": "D_n=\\sqrt{a_n^2+b_n^2},\\quad \\phi_n=\\operatorname{atan2}(-b_n,a_n),\\quad y(t)=H(0)a_0+\\sum_{n=1}^{\\infty}D_n|H(jn\\omega_0)|\\cos\\!\\left(n\\omega_0t+\\phi_n+\\arg H(jn\\omega_0)\\right)",
+        "doc": "fourier",
+        "page": 15
+      },
+      {
+        "title": "Orthogonality gives RMS and average power",
+        "body": "When integrating over a full common period, cross-products of different harmonics average to zero. The DC square remains intact; each peak sinusoid contributes half its squared amplitude. In a resistor, average power is Vrms²/R. Ideal inductors and capacitors absorb zero average power in periodic steady state.",
+        "tex": "F_{\\rm rms}^2=a_0^2+\\frac12\\sum_{n=1}^{\\infty}(a_n^2+b_n^2),\\qquad P_R=\\frac{V_{\\rm rms}^2}R",
+        "doc": "fourier",
+        "page": 34
+      }
+    ],
+    "examples": [
+      {
+        "title": "Derive the JSS unipolar square-wave coefficients",
+        "kind": "JSS waveform on p. 15",
+        "statement": "The periodic source equals 1 V for 0 < t < 1 s and 0 V for 1 < t < 2 s. Find its series and its inductor voltage for the 5 Ω, 2 H circuit.",
+        "steps": [
+          "T = 2 s gives ω₀ = π rad/s; the mean is 1/2 V.",
+          "Integrating cosine over 0 to 1 gives an = 0. Integrating sine gives bn = [1−(−1)ⁿ]/(nπ).",
+          "Even n vanish and odd n give bn = 2/(nπ). At each odd n, evaluate H = j2nπ/(5+j2nπ).",
+          "The inductor is a short at DC, so the output has no DC component. Higher harmonics have gain tending to one."
+        ],
+        "tex": "v_s(t)=\\frac12+\\sum_{n\\ \\mathrm{odd}}\\frac2{n\\pi}\\sin(n\\pi t),\\quad \\boxed{v_L(t)=\\sum_{n\\ \\mathrm{odd}}\\frac4{\\sqrt{25+4n^2\\pi^2}}\\sin\\!\\left(n\\pi t+\\tan^{-1}\\frac5{2n\\pi}\\right)}",
+        "answer": "The fundamental output has peak amplitude ≈ 0.4981 V; the DC output is zero.",
+        "doc": "fourier",
+        "page": 15
+      },
+      {
+        "title": "JSS p. 38: average power in a parallel RC network",
+        "kind": "JSS average-power example",
+        "statement": "A 10 Ω resistor is in parallel with 2 F. The supplied current is 2 + 10 cos(t+10°) + 6 cos(3t+35°) A. Find the average power supplied.",
+        "steps": [
+          "At DC the capacitor is open: the 2 A component produces VDC = 20 V and resistor power 40 W.",
+          "At angular frequency ω, the equivalent impedance is 10/(1+j20ω) Ω.",
+          "The first voltage harmonic has peak magnitude 100/√401 V; the third has peak magnitude 60/√3601 V.",
+          "Compute the resistor power for each harmonic as Vpeak²/(2R) and add the DC power. Cross terms vanish over the common period."
+        ],
+        "tex": "P=\\frac{20^2}{10}+\\frac{(100/\\sqrt{401})^2}{20}+\\frac{(60/\\sqrt{3601})^2}{20}=40+\\frac{500}{401}+\\frac{180}{3601}\\ \\mathrm W",
+        "answer": "Average supplied power ≈ 41.2969 W. The ideal capacitor absorbs zero net power over a period.",
+        "doc": "fourier",
+        "page": 38
+      }
+    ],
+    "figures": [
+      {
+        "caption": "JSS equivalence between trigonometric coefficients, complex coefficients and harmonic phasors.",
+        "doc": "fourier",
+        "page": 8
+      },
+      {
+        "caption": "Original square-wave harmonic circuit problem.",
+        "doc": "fourier",
+        "page": 15
+      },
+      {
+        "caption": "Original JSS nonsinusoidal-current power problem with the parallel RC circuit.",
+        "doc": "fourier",
+        "page": 38
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the RMS value of the 0-to-1 V square wave with 50% duty cycle?",
+        "answer": "√0.5 ≈ 0.7071 V, including the DC contribution."
+      },
+      {
+        "question": "Why does truncating a Fourier series usually underestimate its mean square?",
+        "answer": "Each omitted harmonic contributes a nonnegative squared amplitude to Parseval’s sum."
+      }
+    ],
+    "lab": "/transforms"
+  },
+  "coupling": {
+    "units": [
+      {
+        "title": "Mutual inductance links changes in two currents",
+        "body": "The induced voltage in a neighbouring coil is proportional to the rate of change of the first current. The coupling coefficient k expresses how much magnetic coupling is present relative to the self-inductances. For ideal passive linear coils, |M| cannot exceed √(L1L2); use nonnegative M and the dots to encode polarity.",
+        "tex": "M=k\\sqrt{L_1L_2},\\quad 0\\le k\\le1,\\qquad v_{M,1}=\\pm M\\frac{di_2}{dt},\\quad v_{M,2}=\\pm M\\frac{di_1}{dt}",
+        "doc": "coupling",
+        "page": 9
+      },
+      {
+        "title": "Set the signs from dots and current references",
+        "body": "With voltage drops measured in the direction of each reference current, the mutual terms have the same sign as the self terms when both currents enter dots or both leave dots. If one enters a dot and the other leaves a dot, the mutual terms have the opposite sign. Fix reference arrows before writing either mesh equation.",
+        "tex": "\\begin{bmatrix}V_1\\\\V_2\\end{bmatrix}=j\\omega\\begin{bmatrix}L_1&\\pm M\\\\\\pm M&L_2\\end{bmatrix}\\begin{bmatrix}I_1\\\\I_2\\end{bmatrix}",
+        "doc": "coupling",
+        "page": 14
+      },
+      {
+        "title": "Stored energy explains the physical bound on coupling",
+        "body": "Integrate the instantaneous power entering both coils. The mutual-energy term can be positive or negative depending on current references, but the total energy of a passive pair must remain nonnegative for every current combination. The determinant of the inductance matrix must therefore be nonnegative.",
+        "tex": "W=\\frac12L_1i_1^2+\\frac12L_2i_2^2\\pm Mi_1i_2,\\qquad L_1L_2-M^2\\ge0\\ \\Longrightarrow\\ |M|\\le\\sqrt{L_1L_2}",
+        "doc": "coupling",
+        "page": 9
+      }
+    ],
+    "examples": [
+      {
+        "title": "JSS Example 1: solve the coupled meshes",
+        "kind": "JSS Example 1, p. 18",
+        "statement": "Use the reference mesh arrows shown: the primary contains −j4 Ω and j5 Ω; the secondary contains j6 Ω and 12 Ω. Mutual reactance is j3 Ω and the source is 12∠0° V.",
+        "steps": [
+          "The left clockwise current enters its dot; the right clockwise current leaves its dot. Thus both mutual terms are −j3 times the other mesh current.",
+          "The primary net self impedance is j5−j4 = j1 Ω. Write jI1−j3I2 = 12.",
+          "The secondary equation is −j3I1 + (12+j6)I2 = 0, so I2 = j3I1/(12+j6).",
+          "Substitute into the first equation and solve the complex arithmetic. Verify the solution by substituting in both mesh equations."
+        ],
+        "tex": "\\begin{aligned}jI_1-j3I_2&=12\\\\-j3I_1+(12+j6)I_2&=0\\\\I_1&=\\frac{12(12+j6)}{3+j12}=\\frac{144-j168}{17}\\ \\mathrm A\\\\I_2&=\\frac{j36}{3+j12}=\\frac{48+j12}{17}\\ \\mathrm A\\end{aligned}",
+        "answer": "I1 = 8.4706 − j9.8824 A; I2 = 2.8235 + j0.7059 A, using the source’s phasor amplitude convention.",
+        "doc": "coupling",
+        "page": 18
+      },
+      {
+        "title": "Check whether a proposed pair of coils is possible",
+        "kind": "Companion example using the JSS coupling relation",
+        "statement": "Let L1 = 4 H, L2 = 9 H and k = 0.5. Find M and the stored energy for i1 = 1 A, i2 = 2 A when both currents enter dotted terminals.",
+        "steps": [
+          "Compute √(L1L2) = 6 H and M = 0.5×6 = 3 H.",
+          "The self energies are 2 J and 18 J.",
+          "Both reference currents enter dots, so the mutual contribution is +Mi1i2 = 6 J.",
+          "If one physical current reverses, the mutual term changes sign, but the total remains nonnegative."
+        ],
+        "tex": "M=3\\ \\mathrm H,\\qquad W=\\tfrac12(4)(1)^2+\\tfrac12(9)(2)^2+(3)(1)(2)=26\\ \\mathrm J",
+        "answer": "M = 3 H; energy = 26 J with aiding current directions, or 14 J after reversing one current.",
+        "doc": "coupling",
+        "page": 9
+      }
+    ],
+    "figures": [
+      {
+        "caption": "Original coupled-mesh circuit from JSS companion material. The dot positions determine the mutual-term signs.",
+        "doc": "coupling",
+        "page": 18
+      }
+    ],
+    "questions": [
+      {
+        "question": "If the same coils were assigned M = 8 H, would that be physically consistent with a passive pair?",
+        "answer": "No: √(4×9) = 6 H, so 8 H exceeds the passive coupling bound."
+      },
+      {
+        "question": "Does mutual inductance create energy?",
+        "answer": "No. It describes energy exchange and shared magnetic flux; a passive inductance matrix must store nonnegative total energy."
+      }
+    ],
+    "lab": "/study-notes/course/coupling"
+  }
+}

@@ -1,0 +1,7 @@
+import {compile,type Graph} from './transforms';
+export function convolve(fText:string,gText:string,start:number,end:number,lag:number){
+ if(![start,end,lag].every(Number.isFinite)||end<=start)throw Error('Use finite bounds with end > start.');
+ const f=compile(fText),g=compile(gText),N=512,h=(end-start)/N,taus=Array.from({length:N},(_,i)=>start+(i+.5)*h),fv=taus.map(f),gv=taus.map(g),inside=(x:number)=>x>=start&&x<=end?g(x):0;
+ const output=Array.from({length:513},(_,j)=>{const t=2*start+2*(end-start)*j/512;return{x:t,y:taus.reduce((s,tau,i)=>s+fv[i]*inside(t-tau)*h,0)}}),product=taus.map((tau,i)=>({x:tau,y:fv[i]*inside(lag-tau)})),value=product.reduce((s,p)=>s+p.y*h,0);
+ const graphs:Graph[]=[{title:'Input signals',xlabel:'Time (s)',ylabel:'Amplitude',lines:[{name:'f(t)',color:'#ad3632',points:taus.map((x,i)=>({x,y:fv[i]}))},{name:'g(t)',color:'#35648a',points:taus.map((x,i)=>({x,y:gv[i]}))}]},{title:'Flip and slide',xlabel:'Integration variable τ (s)',ylabel:'Amplitude',lines:[{name:'f(τ)',color:'#ad3632',points:taus.map((x,i)=>({x,y:fv[i]}))},{name:'g(t−τ)',color:'#35648a',points:taus.map(x=>({x,y:inside(lag-x)}))}]},{title:'Pointwise product',xlabel:'Integration variable τ (s)',ylabel:'f(τ)g(t−τ)',lines:[{name:'Overlap product',color:'#66833a',points:product}]},{title:'Convolution output',xlabel:'Time (s)',ylabel:'y(t)',lines:[{name:'f ∗ g',color:'#ad3632',points:output}]}];return{graphs,value,h,output};
+}

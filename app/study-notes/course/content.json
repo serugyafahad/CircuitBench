@@ -1,0 +1,789 @@
+[
+  {
+    "id": "damping",
+    "title": "RLC damping & natural response",
+    "source": "network theory_ jss1 laplace _Damping.pdf",
+    "intro": "Source-free series circuits, initial energy and the three damping cases. PDF pages 1–16 correspond to printed pages 97–112.",
+    "theory": [
+      {
+        "title": "Why second order?",
+        "body": "The capacitor and inductor store independent energy. KVL with i = C dvC/dt gives a second-order equation, so two initial conditions are needed.",
+        "tex": "LCv_C\\prime\\prime+RCv_C\\prime+v_C=v_s",
+        "page": 1
+      },
+      {
+        "title": "Initial conditions",
+        "body": "Use capacitor voltage V₀ and inductor current I₀. They are continuous at switching unless an impulse excitation is present. Current enters the positive capacitor terminal.",
+        "tex": "v_C(0^+)=V_0,\\quad i(0^+)=I_0,\\quad i\\prime(0^+)=-\\frac{RI_0+V_0}{L}",
+        "page": 2
+      },
+      {
+        "title": "Classify first, solve second",
+        "body": "α > ω₀ gives overdamping; α = ω₀ gives critical damping; α < ω₀ gives underdamping. Use two initial conditions to find the two arbitrary constants.",
+        "tex": "\\alpha=\\frac R{2L},\\quad\\omega_0=\\frac1{\\sqrt{LC}},\\quad s_{1,2}=-\\alpha\\pm\\sqrt{\\alpha^2-\\omega_0^2}",
+        "page": 3
+      },
+      {
+        "title": "Natural-response forms",
+        "body": "Use the form matching the roots. For the oscillatory case ωd = √(ω₀²−α²). All formulas assume a passive linear circuit.",
+        "tex": "\\begin{aligned}x_{over}&=Ae^{s_1t}+Be^{s_2t}\\\\x_{critical}&=(A+Bt)e^{-\\alpha t}\\\\x_{under}&=e^{-\\alpha t}(A\\cos\\omega_dt+B\\sin\\omega_dt)\\end{aligned}",
+        "page": 6
+      }
+    ],
+    "proofs": [
+      {
+        "title": "Derive the characteristic equation",
+        "body": "Start with Ri + L di/dt + vC = 0. Differentiate, substitute dvC/dt = i/C, then divide by L. Put i = A exp(st); cancel the common exponential to obtain a quadratic.",
+        "tex": "i\\prime\\prime+\\frac RL i\\prime+\\frac1{LC}i=0\\Rightarrow s^2+2\\alpha s+\\omega_0^2=0",
+        "page": 2
+      },
+      {
+        "title": "Derive critical resistance",
+        "body": "The repeated root occurs when the discriminant is zero. Thus (R/2L)² = 1/(LC). Take the positive root; R here means all series resistance, including winding and source resistance.",
+        "tex": "R_{critical}=2\\sqrt{L/C}",
+        "page": 8
+      },
+      {
+        "title": "Prove the peak of t exp(−αt)",
+        "body": "The product rule gives exp(−αt)(1−αt). It is zero at t = 1/α and changes sign from positive to negative. Substitute this time into the original function.",
+        "tex": "t_{max}=\\frac1\\alpha,\\qquad x_{max}=\\frac1{e\\alpha}",
+        "page": 8
+      },
+      {
+        "title": "Why does energy decay?",
+        "body": "Multiply source-free KVL by current. The L and C terms become derivatives of stored energy, while resistance dissipates Ri². For R=0 energy is conserved in the ideal model; real components have losses.",
+        "tex": "W=\\frac12Li^2+\\frac12Cv_C^2,\\quad\\frac{dW}{dt}=-Ri^2\\le0",
+        "page": 13
+      }
+    ],
+    "examples": [
+      {
+        "title": "Lecture: 40 Ω, 4 H, 0.25 F",
+        "page": 14,
+        "steps": [
+          "α=40/(2×4)=5 s⁻¹.",
+          "ω₀=1/√(4×0.25)=1 rad/s.",
+          "s=−5±√24, both negative and real."
+        ],
+        "answer": "s₁=−0.10102, s₂=−9.89898 s⁻¹; overdamped.",
+        "tex": "",
+        "image": 14,
+        "lab": "damping",
+        "correction": null
+      },
+      {
+        "title": "Practice 8.3: 10 Ω, 5 H, 2 mF",
+        "page": 15,
+        "steps": [
+          "Convert 2 mF to 0.002 F.",
+          "α=1 s⁻¹ and ω₀=10 rad/s.",
+          "ωd=√(100−1)=√99."
+        ],
+        "answer": "s=−1±j9.94987 s⁻¹; underdamped.",
+        "tex": "",
+        "image": 15,
+        "lab": "practice",
+        "correction": null
+      },
+      {
+        "title": "Question 1: choose C for 50 Ω and 1.5 H",
+        "page": 16,
+        "steps": [
+          "Set α=ω₀ at the boundary.",
+          "Ccritical=4L/R²=6/2500=0.0024 F.",
+          "Increasing C lowers ω₀ but leaves α fixed."
+        ],
+        "answer": "Overdamped: C>2.4 mF. Critical: C=2.4 mF. Underdamped: 0<C<2.4 mF.",
+        "tex": "",
+        "image": 16,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Question 2: R in parallel with 60 Ω",
+        "page": 16,
+        "steps": [
+          "For L=4 H and C=0.01 F, required series resistance is 2√(4/0.01)=40 Ω.",
+          "The two resistors give 60R/(60+R).",
+          "Set this to 40: 60R=2400+40R."
+        ],
+        "answer": "R=120 Ω.",
+        "tex": "",
+        "image": 16,
+        "lab": null,
+        "correction": null
+      }
+    ],
+    "tests": [
+      {
+        "question": "Which quantities stay continuous at switching?",
+        "answer": "Capacitor voltage and inductor current, absent impulses."
+      },
+      {
+        "question": "Critical R for L=100 mH, C=10 µF?",
+        "answer": "200 Ω."
+      },
+      {
+        "question": "What does α<ω₀ mean?",
+        "answer": "Underdamped: complex-conjugate roots and decaying oscillation."
+      },
+      {
+        "question": "Can a lossless LC circuit sustain oscillation?",
+        "answer": "Yes in the ideal model; physical losses cause decay."
+      }
+    ]
+  },
+  {
+    "id": "laplace",
+    "title": "Laplace transforms & circuit solutions",
+    "source": "network theory_ jss1 laplace v2.pdf",
+    "intro": "Transform the circuit, retain initial energy, solve algebraically, then invert. A complete response and a zero-state transfer function are different.",
+    "theory": [
+      {
+        "title": "Definition",
+        "body": "The unilateral transform starts at 0⁻ and converges only in its region of convergence. The complex variable s has real and imaginary parts.",
+        "tex": "F(s)=\\int_{0^-}^{\\infty}f(t)e^{-st}dt,\\quad s=\\sigma+j\\omega",
+        "page": 3
+      },
+      {
+        "title": "Transform circuit elements",
+        "body": "Use passive reference signs. Initial energy appears as source terms; omitting it changes the problem.",
+        "tex": "V_R=RI,\\quad V_L=sLI-Li(0^-),\\quad I_C=sCV-Cv(0^-)",
+        "page": 33
+      },
+      {
+        "title": "Exam workflow",
+        "body": "Draw circuits before and after switching. Determine initial values, transform sources and components, apply KCL/KVL, solve the rational expression, use partial fractions, invert, and check initial/final values.",
+        "tex": "Y(s)=H(s)X(s)\\quad\\text{for zero initial conditions}",
+        "page": 59
+      },
+      {
+        "title": "Final-value condition",
+        "body": "For a rational transform all poles of sF(s) must be strictly in the left half-plane. F(s) may have a simple pole at zero; an uncancelled imaginary-axis pair or right-half-plane pole prevents the final-value theorem.",
+        "tex": "f(\\infty)=\\lim_{s\\to0}sF(s)",
+        "page": 12
+      }
+    ],
+    "proofs": [
+      {
+        "title": "Linearity and scaling",
+        "body": "Distribute the defining integral to prove linearity. For f(at), a>0, let τ=at and dt=dτ/a; the exponential becomes exp(−sτ/a).",
+        "tex": "\\mathcal L\\{a_1f_1+a_2f_2\\}=a_1F_1+a_2F_2,\\quad\\mathcal L\\{f(at)\\}=\\frac1aF(s/a)",
+        "page": 5
+      },
+      {
+        "title": "Time shift and frequency shift",
+        "body": "For delay a, let τ=t−a and take exp(−as) outside the integral. For exp(−at)f(t), combine the exponentials inside the integral.",
+        "tex": "\\mathcal L\\{f(t-a)u(t-a)\\}=e^{-as}F(s),\\quad\\mathcal L\\{e^{-at}f(t)\\}=F(s+a)",
+        "page": 6
+      },
+      {
+        "title": "Time differentiation",
+        "body": "Integrate f′exp(−st) by parts. The upper boundary vanishes in the convergence region; the lower boundary is −f(0⁻). Repeat for the second derivative.",
+        "tex": "\\mathcal L\\{f\\prime\\}=sF-f(0^-),\\quad\\mathcal L\\{f\\prime\\prime\\}=s^2F-sf(0^-)-f\\prime(0^-)",
+        "page": 8
+      },
+      {
+        "title": "Integration and frequency differentiation",
+        "body": "For g(t)=∫₀ᵗf(τ)dτ, g′=f and g(0)=0, hence sG=F. Differentiating F with respect to s brings down −t in the convergent integral. Repeat for powers of t.",
+        "tex": "\\mathcal L\\{\\int_0^t f(\\tau)d\\tau\\}=\\frac Fs,\\quad\\mathcal L\\{t^nf(t)\\}=(-1)^n\\frac{d^nF}{ds^n}",
+        "page": 9
+      },
+      {
+        "title": "Initial and final value theorems",
+        "body": "Start from L{f′}=sF−f(0⁻). Take s→∞ for a finite right-hand value without an impulse at zero. Take s→0 only when the derivative integral converges; its integral is f(∞)−f(0⁻). Check the pole condition before using the final limit.",
+        "tex": "f(0^+)=\\lim_{s\\to\\infty}sF(s),\\quad f(\\infty)=\\lim_{s\\to0}sF(s)",
+        "page": 10
+      },
+      {
+        "title": "Convolution becomes multiplication",
+        "body": "Insert y(t)=∫₀ᵗh(τ)x(t−τ)dτ into the Laplace integral. Interchange absolutely convergent integrals and put v=t−τ. The exponential separates, leaving H(s) times X(s).",
+        "tex": "\\mathcal L\\{h*x\\}=H(s)X(s)",
+        "page": 31
+      }
+    ],
+    "examples": [
+      {
+        "title": "Example 1: t² sin(2t)u(t)",
+        "page": 14,
+        "steps": [
+          "Begin with 2/(s²+4).",
+          "Multiplication by t² requires two derivatives in s.",
+          "First derivative is −4s/(s²+4)²; differentiate again using the product rule."
+        ],
+        "answer": "(12s²−16)/(s²+4)³.",
+        "tex": "F(s)=\\frac{12s^2-16}{(s^2+4)^3}",
+        "image": 14,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Practice 15.7: initial and final values",
+        "page": 18,
+        "steps": [
+          "Multiply G(s) by s.",
+          "At infinity the leading coefficients give 6.",
+          "At zero the value is 5/(4×3)=5/12.",
+          "Poles of sG are −2 (double), −3, so the final-value theorem applies."
+        ],
+        "answer": "g(0⁺)=6; g(∞)=5/12≈0.41667.",
+        "tex": "G(s)=\\frac{6s^3+2s+5}{s(s+2)^2(s+3)}",
+        "image": 18,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Example 7: RC–RL ladder",
+        "page": 36,
+        "steps": [
+          "Call the node after 1 Ω Va. The shunt admittance is s/3 and right branch impedance s+5.",
+          "KCL: (Va−1/s)+(s/3)Va+Va/(s+5)=0.",
+          "The output across L is sVa/(s+5), giving Vo=3/(s²+8s+18).",
+          "Complete the square and invert using the damped-sine pair."
+        ],
+        "answer": "vo(t)=(3/√2)e^(−4t)sin(√2t)u(t) V.",
+        "tex": "V_o(s)=\\frac3{(s+4)^2+2}",
+        "image": 36,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Practice 16.1: current-driven ladder",
+        "page": 40,
+        "steps": [
+          "Interpret the arrow source as 10u(t) A; the printed V unit conflicts with its symbol and answer.",
+          "C=1/4 F is in parallel with the series branch s+4.",
+          "Current division gives branch current 40/[s(s+2)²]. Multiply by 4 Ω.",
+          "Invert 160/[s(s+2)²] using repeated-pole partial fractions."
+        ],
+        "answer": "vo(t)=40[1−e^(−2t)−2te^(−2t)]u(t) V.",
+        "tex": "V_o(s)=\\frac{160}{s(s+2)^2}",
+        "image": 40,
+        "lab": null,
+        "correction": "The current-source symbol and stated solution require 10 A, although the slide labels it V."
+      }
+    ],
+    "tests": [
+      {
+        "question": "Find L{exp(−3t)u(t)}.",
+        "answer": "1/(s+3), Re(s)>−3."
+      },
+      {
+        "question": "Find L{u(t−2)}.",
+        "answer": "exp(−2s)/s."
+      },
+      {
+        "question": "Does F(s)=1/(s²+1) have a final value?",
+        "answer": "No: sin(t) does not settle. Imaginary-axis poles invalidate the theorem."
+      },
+      {
+        "question": "Why require zero initial conditions for H=Y/X?",
+        "answer": "Stored energy otherwise supplies a response independent of X."
+      }
+    ]
+  },
+  {
+    "id": "frequency",
+    "title": "Frequency response & Bode construction",
+    "source": "network theory_ jss1 Frequency response 2026.pdf",
+    "intro": "Use logarithmic frequency, separate magnitude and phase, dotted individual factors and a solid combined asymptote.",
+    "theory": [
+      {
+        "title": "What is frequency response?",
+        "body": "Keep sinusoidal input amplitude fixed and vary frequency. In a stable circuit, observe gain and phase after transients have decayed.",
+        "tex": "H(j\\omega)=|H(j\\omega)|e^{j\\phi(\\omega)}",
+        "page": 2
+      },
+      {
+        "title": "Four transfer functions",
+        "body": "Voltage and current gain are dimensionless; transfer impedance Vout/Iin is in Ω; transfer admittance Iout/Vin is in S. Poles are complex s values, not necessarily points on the jω axis.",
+        "tex": "V_o/V_i,\\quad I_o/I_i,\\quad V_o/I_i,\\quad I_o/V_i",
+        "page": 4
+      },
+      {
+        "title": "Exam construction",
+        "body": "Normalize finite factors as 1+s/ωc. Collect constant gain and origin powers. Mark corners, draw each contribution, and add ordinates at the same frequency. A pole adds −20 dB/decade, a zero +20; multiplicity scales the change.",
+        "tex": "M=20\\log_{10}|H|,\\qquad\\phi=\\sum\\phi_{zeros}-\\sum\\phi_{poles}",
+        "page": 17
+      }
+    ],
+    "proofs": [
+      {
+        "title": "Why 20 log for voltage?",
+        "body": "For equal real reference resistance P=V²/R, so 10log(Pout/Pin)=20log|Vout/Vin|. With unequal resistance retain the resistance correction when inferring power gain.",
+        "tex": "G_P=20\\log_{10}|V_o/V_i|+10\\log_{10}(R_i/R_o)",
+        "page": 12
+      },
+      {
+        "title": "Derive RC cutoff",
+        "body": "Voltage division gives ZC/(R+ZC). Substitute ZC=1/(jωC). At ωRC=1 the magnitude is 1/√2 and phase −45°.",
+        "tex": "H(s)=\\frac1{1+sRC},\\quad\\omega_c=\\frac1{RC},\\quad20\\log_{10}(1/\\sqrt2)=-3.0103\\ \\mathrm{dB}",
+        "page": 7
+      },
+      {
+        "title": "Derive a pole’s slope",
+        "body": "For ω≫ωc, |H|≈ωc/ω. Increasing ω tenfold reduces 20log|H| by 20log10=20 dB. The straight-line phase ramp from 0.1ωc to 10ωc is an approximation to −atan(ω/ωc).",
+        "tex": "M(10\\omega)-M(\\omega)\\approx-20\\ \\mathrm{dB}",
+        "page": 25
+      }
+    ],
+    "examples": [
+      {
+        "title": "Page 35: origin zero and three poles",
+        "page": 35,
+        "steps": [
+          "Normalize as 0.125s/[(1+s/4)(1+s/10)²].",
+          "Constant gain is −18.0618 dB; origin zero adds +20 dB/decade.",
+          "At 4 rad/s slope becomes 0; at 10 it becomes −40.",
+          "Magnitude at 4 is −18.0618+20log4=−6.0206 dB, flat to 10."
+        ],
+        "answer": "Corners 4,10 rad/s; slopes +20,0,−40 dB/decade.",
+        "tex": "H(s)=\\frac{50s}{(s+4)(s+10)^2}",
+        "image": 35,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 47: two zeros and a pole",
+        "page": 47,
+        "steps": [
+          "Normalize as 20(1+s/2)(1+s/20)/(1+s/10).",
+          "Start at 26.0206 dB.",
+          "Corners 2,10,20 change slopes from 0 to +20 to 0 to +20.",
+          "Add the two positive phase ramps and one negative ramp; the limit is +90°."
+        ],
+        "answer": "Corners 2,10,20 rad/s; slopes 0,+20,0,+20 dB/decade.",
+        "tex": "H(s)=\\frac{5(s+2)(s+20)}{s+10}",
+        "image": 47,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Practice 14.2: parallel RC and RL branches",
+        "page": 11,
+        "steps": [
+          "Z₁=10+20/s=10(s+2)/s.",
+          "Z₂=6+2s=2(s+3).",
+          "Compute Z₁Z₂/(Z₁+Z₂); denominator before canceling 2 is 2s²+16s+20.",
+          "Zeros are −2,−3. Solve s²+8s+10=0 for poles."
+        ],
+        "answer": "H=10(s+2)(s+3)/(s²+8s+10) Ω; poles −1.55051,−6.44949 s⁻¹.",
+        "tex": "H(s)=\\frac{10(s+2)(s+3)}{s^2+8s+10}",
+        "image": 11,
+        "lab": null,
+        "correction": "The printed 10s denominator term conflicts with the drawn values and printed poles. They require 8s."
+      }
+    ],
+    "tests": [
+      {
+        "question": "Why is DC absent from a log axis?",
+        "answer": "log(0) is undefined; DC is a limit as ω→0⁺."
+      },
+      {
+        "question": "High-frequency phase of a double LHP pole?",
+        "answer": "−180°."
+      },
+      {
+        "question": "Define one decade.",
+        "answer": "A frequency ratio of ten."
+      },
+      {
+        "question": "Does −3 dB mean half voltage?",
+        "answer": "No: about 0.707 voltage, or half power for equal resistance."
+      }
+    ]
+  },
+  {
+    "id": "networks",
+    "title": "Two-port networks, resonance & filters",
+    "source": "Network theory_ jss1_2026.pdf",
+    "intro": "Keep both port currents directed into the network. Use that convention consistently in conversion, loading and cascading.",
+    "theory": [
+      {
+        "title": "Parameter definitions",
+        "body": "z relates V to I and uses open-circuit tests; y relates I to V and uses short-circuit tests. Hybrid parameters mix units. ABCD uses outgoing current −I₂.",
+        "tex": "V=ZI,\\quad I=YV,\\quad\\begin{bmatrix}V_1\\\\I_1\\end{bmatrix}=\\begin{bmatrix}A&B\\\\C&D\\end{bmatrix}\\begin{bmatrix}V_2\\\\-I_2\\end{bmatrix}",
+        "page": 3
+      },
+      {
+        "title": "Exam method",
+        "body": "Mark port arrows; apply one open or short condition at a time; use KCL/KVL to obtain two coefficients per experiment. State units. Invert Z only when its determinant is nonzero. Multiply ABCD matrices in physical input-to-output order for cascades.",
+        "tex": "Y=Z^{-1}",
+        "page": 10
+      },
+      {
+        "title": "Image impedance and matching",
+        "body": "Image impedances are mutually consistent terminations. In a symmetric network they coincide. This differs from conjugate matching for maximum average power.",
+        "tex": "Z_{in}=\\frac{AZ_L+B}{CZ_L+D}",
+        "page": 53
+      },
+      {
+        "title": "Series resonance",
+        "body": "Inductive and capacitive reactances cancel at ω₀. Current peaks at Vs/R. The bandwidth below applies to the series-current response, not to the capacitor-voltage peak.",
+        "tex": "\\omega_0=\\frac1{\\sqrt{LC}},\\quad Q=\\frac{\\omega_0L}{R},\\quad B=\\frac RL",
+        "page": 99
+      },
+      {
+        "title": "Three RLC filter outputs",
+        "body": "For a series RLC circuit, output across C gives low-pass, across R gives band-pass and across L gives high-pass. These ideal formulas assume zero initial energy and no output loading.",
+        "tex": "H_C=\\frac1{LCs^2+RCs+1},\\ H_R=\\frac{RCs}{LCs^2+RCs+1},\\ H_L=\\frac{LCs^2}{LCs^2+RCs+1}",
+        "page": 97
+      }
+    ],
+    "proofs": [
+      {
+        "title": "Prove h₁₂=−h₂₁ for reciprocity",
+        "body": "Solve V₂=z₂₁I₁+z₂₂I₂ for I₂ and substitute in V₁. This gives h₁₂=z₁₂/z₂₂ and h₂₁=−z₂₁/z₂₂. Use z₁₂=z₂₁, assuming z₂₂≠0.",
+        "tex": "h_{11}=\\frac{\\det Z}{z_{22}},\\quad h_{12}=\\frac{z_{12}}{z_{22}},\\quad h_{21}=-\\frac{z_{21}}{z_{22}},\\quad h_{22}=\\frac1{z_{22}}",
+        "page": 23
+      },
+      {
+        "title": "Prove AD−BC=1 for reciprocity",
+        "body": "Solve the z equations for V₁,I₁ in terms of V₂,−I₂. Substituting the coefficients below gives AD−BC=z₁₂/z₂₁=1 for a reciprocal network, if z₂₁≠0.",
+        "tex": "A=\\frac{z_{11}}{z_{21}},\\ B=\\frac{\\det Z}{z_{21}},\\ C=\\frac1{z_{21}},\\ D=\\frac{z_{22}}{z_{21}}",
+        "page": 38
+      },
+      {
+        "title": "Prove Z₀=√(B/C) for symmetry",
+        "body": "Set Z₀=(AZ₀+B)/(CZ₀+D). Rearrange to CZ₀²+(D−A)Z₀−B=0. Symmetry gives A=D. Choose the physically appropriate passive square root.",
+        "tex": "Z_0=\\sqrt{B/C}",
+        "page": 55
+      },
+      {
+        "title": "Derive half-power bandwidth",
+        "body": "Half peak resistor power implies |Z|²=2R², hence |ωL−1/(ωC)|=R. Solve the two quadratics for positive frequencies, subtract and multiply.",
+        "tex": "\\omega_{1,2}=\\sqrt{\\omega_0^2+(R/2L)^2}\\mp\\frac R{2L},\\quad\\omega_2-\\omega_1=\\frac RL,\\quad\\omega_1\\omega_2=\\omega_0^2",
+        "page": 101
+      },
+      {
+        "title": "Derive Q from energy",
+        "body": "Maximum magnetic energy is ½LIpeak². Energy lost per cycle is (Ipeak²R/2)(2π/ω₀). Multiply their ratio by 2π and cancel.",
+        "tex": "Q=2\\pi\\frac{W_{max}}{W_{loss/cycle}}=\\frac{\\omega_0L}{R}",
+        "page": 102
+      }
+    ],
+    "examples": [
+      {
+        "title": "Page 7: 4 Ω series and 3 Ω shunt",
+        "page": 7,
+        "steps": [
+          "With I₂=0, V₁=7I₁ and V₂=3I₁.",
+          "With I₁=0, no current flows in 4 Ω, so both voltages are 3I₂.",
+          "Read the four coefficients from V=ZI."
+        ],
+        "answer": "Z=[[7,3],[3,3]] Ω.",
+        "tex": "Z=\\begin{bmatrix}7&3\\\\3&3\\end{bmatrix}\\Omega",
+        "image": 7,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 75: 120 Ω, 240 Ω and 40 Ω",
+        "page": 75,
+        "steps": [
+          "With port 2 open, z₁₁=120||(40+240)=84 Ω.",
+          "Voltage division gives z₂₁=(240/280)84=72 Ω.",
+          "With port 1 open, z₂₂=240||(40+120)=96 Ω.",
+          "Reciprocity gives z₁₂=72 Ω."
+        ],
+        "answer": "Z=[[84,72],[72,96]] Ω.",
+        "tex": "Z=\\begin{bmatrix}84&72\\\\72&96\\end{bmatrix}\\Omega",
+        "image": 75,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Applied resonance exercise",
+        "page": 101,
+        "steps": [
+          "Choose R=10 Ω, L=0.1 H, C=10 µF.",
+          "ω₀=1000 rad/s; f₀=159.155 Hz.",
+          "Q=10 and B=100 rad/s.",
+          "Half-power frequencies are √(1000²+50²)∓50."
+        ],
+        "answer": "ω₁=951.249 and ω₂=1051.249 rad/s.",
+        "tex": "",
+        "image": null,
+        "lab": "resonance",
+        "correction": null
+      }
+    ],
+    "tests": [
+      {
+        "question": "How do you measure z₂₁?",
+        "answer": "Open port 2, inject I₁ and measure V₂/I₁."
+      },
+      {
+        "question": "Units of h₁₁ and h₂₂?",
+        "answer": "Ω and S; h₁₂,h₂₁ are dimensionless."
+      },
+      {
+        "question": "How are cascaded networks combined?",
+        "answer": "Multiply ABCD matrices in input-to-output order."
+      },
+      {
+        "question": "Does higher Q give wider bandwidth?",
+        "answer": "No: B=ω₀/Q at fixed ω₀."
+      }
+    ]
+  },
+  {
+    "id": "fourier",
+    "title": "Fourier analysis, harmonics & power",
+    "source": "network theory_ jss1_Fourier.pdf",
+    "intro": "Analyze each harmonic at its own frequency, then superpose time-domain outputs. DC must be treated separately.",
+    "theory": [
+      {
+        "title": "Amplitude and phase spectra",
+        "body": "For aₙcos(nω₀t)+bₙsin(nω₀t), the peak cosine phasor is aₙ−jbₙ. Use atan2(−bₙ,aₙ) for the correct quadrant.",
+        "tex": "f(t)=a_0+\\sum_{n=1}^{\\infty}(a_n\\cos n\\omega_0t+b_n\\sin n\\omega_0t)",
+        "page": 7
+      },
+      {
+        "title": "Circuit workflow",
+        "body": "Determine DC with the appropriate steady-state circuit. For harmonic n, evaluate impedances at nω₀ and multiply the input phasor by H(jnω₀). Convert back to time and add.",
+        "tex": "Y_n=H(jn\\omega_0)X_n",
+        "page": 14
+      },
+      {
+        "title": "Active-filter continuation",
+        "body": "For an ideal inverting op-amp H=−Zf/Zin. A parallel feedback Rf and C gives a low-pass with gain −Rf/Ri; practical op-amp bandwidth, rails and loading limit this model.",
+        "tex": "H_{LP}(s)=-\\frac{R_f/R_i}{1+sR_fC}",
+        "page": 2
+      },
+      {
+        "title": "RMS and power",
+        "body": "Harmonics are orthogonal over a common period. Add powers rather than RMS amplitudes. These expressions use peak sinusoidal amplitudes.",
+        "tex": "V_{rms}=\\sqrt{V_0^2+\\frac12\\sum_nV_n^2},\\quad P=V_0I_0+\\frac12\\sum_nV_nI_n\\cos(\\phi_{v,n}-\\phi_{i,n})",
+        "page": 34
+      }
+    ],
+    "proofs": [
+      {
+        "title": "Prove the time-delay phase rule",
+        "body": "Substitute t−t₀ in each complex exponential and separate exp(jnω₀t) from exp(−jnω₀t₀). The second factor has unit magnitude and shifts only phase.",
+        "tex": "c_n\\mapsto c_ne^{-jn\\omega_0t_0}",
+        "page": 13
+      },
+      {
+        "title": "Prove Parseval / RMS",
+        "body": "Square the Fourier expansion and integrate over a period. Cross-frequency terms average to zero; squared sine and cosine terms average to 1/2. The constant contributes its full square.",
+        "tex": "\\frac1T\\int_0^Tf^2(t)dt=a_0^2+\\frac12\\sum_n(a_n^2+b_n^2)",
+        "page": 37
+      },
+      {
+        "title": "Prove the harmonic power sum",
+        "body": "Multiply v and i. Orthogonality removes DC–AC and different-frequency terms. For equal frequency use cosA cosB=½[cos(A−B)+cos(A+B)]; the double-frequency term averages to zero.",
+        "tex": "P=V_0I_0+\\frac12\\sum_nV_nI_n\\cos(\\phi_{v,n}-\\phi_{i,n})",
+        "page": 35
+      }
+    ],
+    "examples": [
+      {
+        "title": "Page 12: line spectrum",
+        "page": 12,
+        "steps": [
+          "The DC term is 7.",
+          "40π rad/s=20 Hz and 120π rad/s=60 Hz.",
+          "Read cosine phases +120° and −90°.",
+          "Draw discrete stems, not a continuous frequency curve."
+        ],
+        "answer": "Amplitude lines (0 Hz,7),(20 Hz,10),(60 Hz,4). Phases +120° at 20 Hz, −90° at 60 Hz.",
+        "tex": "w(t)=7+10\\cos(40\\pi t+120^\\circ)+4\\cos(120\\pi t-90^\\circ)",
+        "image": 12,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 15: square wave through 5 Ω and 2 H",
+        "page": 15,
+        "steps": [
+          "The 0-to-1 square wave has mean 1/2 and odd sine harmonics 2/(nπ), ω₀=π rad/s.",
+          "Output across L: H(jnπ)=j2nπ/(5+j2nπ). DC output is zero.",
+          "Convert sine input to cosine phase −90° and multiply phasors.",
+          "Use n=1,3,5 for a three-harmonic approximation."
+        ],
+        "answer": "vo≈0.4981cos(πt−51.49°)+0.2051cos(3πt−75.14°)+0.1257cos(5πt−80.96°) V.",
+        "tex": "v_o(t)=\\sum_{n=1,3,5,\\ldots}\\frac4{\\sqrt{25+4n^2\\pi^2}}\\cos\\left(n\\pi t-\\tan^{-1}\\frac{2n\\pi}5\\right)",
+        "image": 15,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 20: sawtooth through 2 Ω and 1 F",
+        "page": 20,
+        "steps": [
+          "The drawn sawtooth rises from 0 to 6 V in 1 s, so its mean is 3 V.",
+          "Its sine coefficients are −6/(nπ).",
+          "H(j2πn)=1/(1+j4πn).",
+          "Scale harmonics by 1/√(1+16π²n²) and subtract atan(4πn) from phase."
+        ],
+        "answer": "For the 6 V waveform the DC output is 3 V and coefficient is −6/[nπ√(1+16π²n²)].",
+        "tex": "v_o=3-\\frac6\\pi\\sum_{n=1}^{\\infty}\\frac{\\sin(2\\pi nt-\\tan^{-1}(4\\pi n))}{n\\sqrt{1+16\\pi^2n^2}}",
+        "image": 20,
+        "lab": null,
+        "correction": "The printed answer is half this result and corresponds to a 3 V sawtooth. The figure labels its peak 6 V."
+      },
+      {
+        "title": "Page 38: average power in parallel RC",
+        "page": 38,
+        "steps": [
+          "At DC, P₀=2²×10=40 W.",
+          "Z=10/(1+j20ω), so Re Z=10/(1+400ω²).",
+          "At ω=1, P₁=(10²/2)×10/401.",
+          "At ω=3, P₃=(6²/2)×10/3601. Add the three."
+        ],
+        "answer": "P=40+500/401+180/3601≈41.2969 W.",
+        "tex": "",
+        "image": 38,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 42: truncated RMS",
+        "page": 42,
+        "steps": [
+          "Square DC amplitude 1.",
+          "Sum squares of the four displayed sinusoidal amplitudes and multiply by 1/2.",
+          "Add the DC square and take the square root.",
+          "Omitted harmonics add nonnegative power, so this is a truncated estimate."
+        ],
+        "answer": "Vrms≈1.649 V from the four displayed harmonics.",
+        "tex": "",
+        "image": 42,
+        "lab": null,
+        "correction": null
+      }
+    ],
+    "tests": [
+      {
+        "question": "Phase shift from delay t₀ at harmonic n?",
+        "answer": "−nω₀t₀ radians."
+      },
+      {
+        "question": "RMS of 3+4cos(ωt)?",
+        "answer": "√17≈4.123 V."
+      },
+      {
+        "question": "Can different-frequency phasors be added directly?",
+        "answer": "No; solve each harmonic then add time-domain signals."
+      },
+      {
+        "question": "Why ringing near a discontinuity?",
+        "answer": "Truncation produces Gibbs oscillations."
+      }
+    ]
+  },
+  {
+    "id": "coupling",
+    "title": "Magnetically coupled circuits",
+    "source": "network theory_mcc part 2026.pdf",
+    "intro": "Mark dot polarities and reference arrows before writing the mesh equations. Use instantaneous currents for stored energy.",
+    "theory": [
+      {
+        "title": "Mutual inductance",
+        "body": "Changing flux from one coil links another and induces voltage. M is measured in henrys. The coupling coefficient compares mutual inductance with the self-inductances.",
+        "tex": "M=k\\sqrt{L_1L_2},\\quad0\\le k\\le1",
+        "page": 9
+      },
+      {
+        "title": "Dot convention",
+        "body": "With passive voltage references, currents both entering dots give positive mutual terms. One entering and one leaving gives negative terms. Reversing reference directions requires corresponding sign changes.",
+        "tex": "V_1=j\\omega L_1I_1\\pm j\\omega MI_2,\\quad V_2=j\\omega L_2I_2\\pm j\\omega MI_1",
+        "page": 14
+      },
+      {
+        "title": "Exam workflow",
+        "body": "Mark dots and currents; convert impedances at the stated ω; write both signed mesh equations; solve complex simultaneous equations; convert peak phasors to cosine form. At a specified time calculate instantaneous currents before evaluating W.",
+        "tex": "W=\\frac12L_1i_1^2+\\frac12L_2i_2^2\\pm Mi_1i_2",
+        "page": 46
+      }
+    ],
+    "proofs": [
+      {
+        "title": "Prove the energy formula",
+        "body": "Raise i₁ from zero with i₂=0: integrating L₁i₁di₁ gives ½L₁i₁². Hold i₁ fixed while raising i₂. Integrate L₂i₂di₂ and the mutual power in coil 1, yielding the remaining self and mutual terms.",
+        "tex": "W=\\frac12L_1i_1^2+\\frac12L_2i_2^2\\pm Mi_1i_2",
+        "page": 46
+      },
+      {
+        "title": "Prove M²≤L₁L₂",
+        "body": "Passive stored energy cannot be negative for any currents. Complete the square. The coefficient of the remaining i₂² term must be nonnegative, bounding M and k.",
+        "tex": "W=\\frac{L_1}2\\left(i_1\\pm\\frac M{L_1}i_2\\right)^2+\\frac12\\left(L_2-\\frac{M^2}{L_1}\\right)i_2^2\\ge0",
+        "page": 50
+      },
+      {
+        "title": "Series aiding and opposing",
+        "body": "The same current flows through both coils. Add the self-induced voltages and both mutual voltages. The two signed mutual terms produce ±2M.",
+        "tex": "L_{eq}=L_1+L_2\\pm2M",
+        "page": 15
+      }
+    ],
+    "examples": [
+      {
+        "title": "Example 1: two meshes",
+        "page": 18,
+        "steps": [
+          "The primary self reactance j5 and capacitor −j4 sum to j1 Ω. The secondary is 12+j6 Ω.",
+          "Clockwise currents have opposite dot senses: mutual terms are −j3.",
+          "Write jI₁−j3I₂=12 and −j3I₁+(12+j6)I₂=0.",
+          "Use I₂=j3I₁/(12+j6), then solve I₁=12/[j+9/(12+j6)]."
+        ],
+        "answer": "I₁≈13.0158∠−49.40° A; I₂≈2.9104∠14.04° A.",
+        "tex": "",
+        "image": 18,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 58: coupling and energy",
+        "page": 58,
+        "steps": [
+          "k=1/√(2×1)=0.707107.",
+          "At ω=2, primary j4 cancels capacitor −j4. Secondary impedance is 2+j2; mutual term is −j2.",
+          "Equations: 4I₁−j2I₂=100; −j2I₁+(2+j2)I₂=0.",
+          "I₁=19.2308+j3.84615 A; I₂=7.69231+j11.53846 A.",
+          "At t=1.5 s take real{I exp(j3)} and insert into W=i₁²+½i₂²−i₁i₂."
+        ],
+        "answer": "k=0.7071; W(1.5 s)≈246.2 J.",
+        "tex": "",
+        "image": 58,
+        "lab": null,
+        "correction": null
+      },
+      {
+        "title": "Page 59: shared coupled branch",
+        "page": 59,
+        "steps": [
+          "Shared branch current is I₁−I₂. Retain the indicated dots.",
+          "Collect terms: (5+j2)I₁−j3I₂=100∠60°.",
+          "Second mesh: −j3I₁+j2I₂=0, so I₂=1.5I₁.",
+          "Substitute: (5−j2.5)I₁=100∠60°."
+        ],
+        "answer": "I₁=17.8885∠86.565° A; I₂=26.8328∠86.565° A.",
+        "tex": "",
+        "image": 59,
+        "lab": null,
+        "correction": null
+      }
+    ],
+    "tests": [
+      {
+        "question": "L₁=4 H, L₂=9 H, k=0.5. Find M.",
+        "answer": "3 H."
+      },
+      {
+        "question": "Find aiding/opposing series L for those coils.",
+        "answer": "19 H and 7 H."
+      },
+      {
+        "question": "Can passive k exceed one?",
+        "answer": "No; it would allow negative stored energy for some currents."
+      },
+      {
+        "question": "Do coils need an electrical connection to couple?",
+        "answer": "No; magnetic flux links them."
+      }
+    ]
+  }
+]

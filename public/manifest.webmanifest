@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "CircuitBench | Electrical Engineering Fieldbook",
+  "short_name": "CircuitBench",
+  "description": "Explore circuits, solve Bode plots, practise exam questions and build simulations with CircuitBench.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f9f4",
+  "theme_color": "#1b2018",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

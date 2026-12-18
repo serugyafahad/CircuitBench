@@ -1,0 +1,34 @@
+CircuitBench — share with ngrok on Windows
+
+Contains the latest published source, expanded notes, all course PDFs and diagrams.
+No ngrok credentials or node_modules are included.
+
+1. Extract this entire ZIP to a folder. Do not run scripts inside the ZIP.
+2. Install Node.js version 22.13 or newer: https://nodejs.org/
+3. Install ngrok: https://ngrok.com/download/windows
+4. In PowerShell, run the command shown in your ngrok dashboard:
+   ngrok config add-authtoken YOUR_TOKEN
+   Enter the token only on your own computer, not in ChatGPT.
+5. Run 1-setup.cmd. This installs dependencies and builds CircuitBench.
+6. Run 2-start-circuitbench.cmd. Open http://localhost:8787 and verify the site.
+7. Keep that window open, then run 3-start-ngrok.cmd.
+8. Share the HTTPS Forwarding URL printed by ngrok.
+
+Keep your computer online and both server and tunnel windows running.
+Press Ctrl+C in the tunnel window to stop sharing.
+The ngrok URL exposes the app and downloadable course materials to visitors;
+the existing ChatGPT Site's owner-only access does not protect this local copy.
+
+Install CircuitBench as an app
+- Open the HTTPS link in Chrome or Edge and use the browser's Install app option.
+- On iPhone or iPad, open the link in Safari, tap Share, then Add to Home Screen.
+- The app still needs the site to be online. With ngrok, the install stays tied to
+  that ngrok URL; if the URL changes, users need to install it again from the new URL.
+
+Troubleshooting
+- If ngrok asks for authentication, finish step 4 and retry.
+- If you see connection refused, start the app and verify localhost:8787 first.
+- If port 8787 is busy, stop the existing app or use the same replacement port
+  in both 2-start-circuitbench.cmd and 3-start-ngrok.cmd.
+- The local Windows build and tunnel require verification on your computer.
+  The source and its production build were verified in the hosted Linux environment.
