@@ -165,29 +165,33 @@ The current `main` branch is the web application described above. It contains a 
 The Android 1.1.0–1.1.3 reports document real earlier APK builds, but their source archives and Android project are not included in this current branch. The current branch therefore cannot be assumed to reproduce those APKs. No Windows EXE/installer build is documented in those Android reports, and no native Windows desktop project is present here. This README makes no claim that a native Android APK or Windows executable can be built from the current branch.
 
 
-## Version lineage and available release artifacts
+## Version lineage and recovered 1.2.2 source
 
-The project has progressed beyond the historical 1.1.x Android reports. The latest Android package artifacts located in the owner's project files are named:
+The owner’s Library contains the matching **`CircuitBench-Upgrade-Source.zip`** archive, dated 20 November 2026. Its ZIP integrity check passed and it contains 776 entries, including the Android Studio project, Windows desktop source, web application source, release notes and test records.
 
-- `CircuitBench-1.2.2-Android-test.apk` — approximately 30.18 MiB.
-- `CircuitBench-1.2.2-Android-sidebySide.apk` — approximately 30.18 MiB.
+The archive's Android Gradle configuration declares:
 
-Both APK files are present in the project archive, but their existence and filenames alone do not establish physical-device installation, runtime acceptance or Play Store readiness. No matching 1.2.2 Android source archive or complete 1.2.2 QA report was located during this audit.
+- Application ID: `ug.circuitbench.app`
+- `versionName '1.2.2'`
+- `versionCode 15`
+- Minimum SDK 26; target SDK 36; compile SDK 36.
 
-A separate `CircuitBench-Android-Source.zip` is available (approximately 46.76 MiB). Inspection of its internal `android/app/build.gradle` identifies **versionName 1.0.1 / versionCode 2**, and its package metadata also says 1.0.0. It is an older source snapshot, not the matching source for the 1.2.2 APKs. Its own testing notes say physical-device acceptance was still pending. It must not be represented as the 1.2.2 source.
+The archive includes `RELEASE-1.2.2.md`, which records the 1.2.2 web/engineering changes and verification. It reports successful TypeScript and production web builds, numerical regression checks, desktop-browser interaction checks and an offline service-worker test. It also explicitly records that Android packaging was blocked by Gradle distribution/dependency access and the missing SDK/device environment, while Windows packaging was blocked by the missing Go compiler and module cache. **That report says no new APK or EXE was produced during that verification run.** Physical Android and Windows acceptance were not completed.
 
-The latest Windows executable previously recorded in the project history is **1.2.1**; an updated 1.2.2 Windows executable was not located. Therefore the platform artifact record is:
+Two separate Library artifacts are named `CircuitBench-1.2.2-Android-test.apk` and `CircuitBench-1.2.2-Android-sidebySide.apk`. Both APK ZIP containers pass an integrity check and contain the expected packaged web assets. Their filenames and ZIP integrity do not independently prove APK signature validity, successful installation, runtime behavior or physical-device acceptance; those checks remain to be reconciled with the build records.
 
-| Platform / artifact | Latest evidence located | Status |
+### Platform source and artifact status
+
+| Platform | Recovered source / artifact | Verification boundary |
 |---|---|---|
-| Hosted web source | Current `main` source updated 18 December 2026 | Tracked in this repository; package metadata remains `0.1.0`, so do not infer a 1.2.2 release number from it. |
-| Android APK | Two files named 1.2.2 located | Artifact files exist; physical-device acceptance and matching source not established by this audit. |
-| Android source | Archive inspected; internal Gradle version 1.0.1 | Available, but stale relative to the 1.2.2 APKs. |
-| Windows executable | 1.2.1 previously recorded | No 1.2.2 Windows build located. |
+| Web | Current GitHub `main` contains the hosted web application. The recovered 1.2.2 archive also contains the corresponding portable web source. | The current GitHub web branch and the recovered Android/desktop source archive are distinct source snapshots. |
+| Android | The recovered archive contains `android/` and declares version 1.2.2 / code 15. Two separately stored APKs are named 1.2.2. | The archive's release report says its own native packaging was blocked. The separately stored APKs need signature, manifest/version, asset and installation checks before claiming a reproducible 1.2.2 release. |
+| Windows | The recovered archive contains `desktop/`, Go/WebView2 source, build instructions and tests. Its README describes the Windows desktop app. | The 1.2.2 report says the EXE build was blocked by the missing Go toolchain/module cache. A matching 1.2.2 EXE was not located. |
+| Older Android source archive | `CircuitBench-Android-Source.zip` is an earlier snapshot whose Gradle configuration declares version 1.0.1 / code 2. | Superseded for 1.2.2 source recovery; do not use it as the 1.2.2 source. |
 
-**Versioning rule:** 1.2.2 is a real Android artifact milestone, but the web source, Android source archive, Android APKs and Windows executable are not currently demonstrated to be one synchronized, reproducible 1.2.2 release. Keep their version labels separate until the corresponding source and build outputs are reconciled and verified.
+**Versioning conclusion:** 1.2.2 is represented by a matching source archive and two separately stored APK artifacts. The source archive's own report does not claim those APKs were built in that run, and it does not report a successful Windows EXE build. Keep those distinctions explicit until the APKs are cryptographically inspected and installed, and the Windows executable is rebuilt and tested.
 
-The Android APKs and older source archive are retained as project artifacts rather than committed into the web source tree. Large binary release files should be distributed as GitHub Release assets (or another controlled artifact store), not mixed into the source-code history. The current repository's `main` branch remains the latest web source snapshot.
+The 776-entry source archive and APK binaries are retained in the owner's Library. They are not yet mirrored into this GitHub repository. Large binary artifacts should be published as GitHub Release assets or Git LFS rather than added to ordinary source history. The current `main` branch therefore remains the web source snapshot described above; it does not yet contain the recovered `android/` and `desktop/` directories.
 
 ## Verification boundaries
 
