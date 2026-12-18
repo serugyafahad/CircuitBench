@@ -1,107 +1,140 @@
-﻿# CircuitBench 1.2.1
+# CircuitBench
 
-Open Settings → Appearance & Layout for five accent colours and three interface densities. Sky Blue is the default. Automatic density adapts to the device, and Restore Defaults resets only appearance and layout preferences.
+**CircuitBench** is an electrical-engineering fieldbook and interactive study workbench. The current `main` branch contains a TypeScript/React web application built with the Next.js-compatible Vinext toolchain.
 
-# CircuitBench 1.2.0
+This README documents the implementation present in the repository. It does not describe planned features or older Android/Windows packages that are not currently tracked in `main`.
 
-The workspace now has a dashboard with recent activity, a collapsible desktop sidebar, mobile bottom navigation, and a searchable document library. The PDF reader adds fitted views and fullscreen controls. Windows, Android, and the website share the responsive light, dark, and system themes.
+## Current application
 
-# CircuitBench 1.1.9
+The application includes the following routes and tools:
 
-The Windows executable opens the workbench in its own window. It uses Microsoft's WebView2 Runtime to render the bundled workbench directly and can work offline once that runtime is available. External links open in the default browser. See [desktop/README.md](desktop/README.md) for details and rebuild instructions.
+| Area | Route | What is implemented |
+|---|---|---|
+| Home and first-order RC bench | `/` | Adjustable resistance and capacitance, presets, time-constant and cutoff calculations, step response, frequency response and pulse animation. |
+| Circuit lab | `/circuit-lab` | Interactive first- and second-order circuit models, component controls, schematics, response plots and analysis. |
+| RLC simulator | `/rlc-lab` | RLC response simulation with component and damping controls. |
+| Bode analyzer | Home page, Bode section | Direct transfer-function entry and derivation from signal transforms or a differential equation; magnitude/phase plots, factor contributions, frequency cursor, analysis details and saved examples. |
+| Transform analyzer | `/transforms` | Fourier series and transform tools, Laplace and inverse-Laplace analysis, Z-transform and discrete Fourier tools, with worked results and plots. |
+| Convolution | `/convolution` | Interactive convolution analysis and visualization. |
+| Practice | `/practice` | Engineering practice questions. |
+| Multisim guide | `/multisim` | Guidance for working with NI Multisim. |
+| Study notes | `/study-notes` | Topic notes covering Bode plots, frequency response, Laplace, phasors, resonance, transients, two-port networks, filters and related topics. |
+| Course materials | `/course-materials` | A bookshelf for the supplied Network Theory documents and ELE2122 Tutorial 3 questions and solutions. |
 
-# CircuitBench 1.1.8
+The Bode and circuit tools use analytical/numerical models implemented in the application. **They are not a SPICE engine and do not execute NI Multisim simulations.** Multisim is a separate desktop application; the in-app Multisim section is a guide.
 
-The magnitude and phase charts fit their available width at 100% zoom. They recalculate their geometry on resize and in fullscreen. Zoom in to pan and use Reset view to fit again. The Windows launcher serves bundled files on the same loopback address as 1.1.7. Close the previous launcher before opening the updated executable.
+## Engineering implementation
 
-# CircuitBench 1.1.7
+Important implementation modules include:
 
-The Bode analyser identifies every magnitude and phase trace with a matching line pattern, factor name and value at the frequency cursor. Factor buttons toggle visibility in both plots. The legend stays visible in fullscreen, and PDF, SVG and image exports use the same patterns.
+- `lib/bode.ts` and `lib/bode-asymptotes.ts` — transfer-function parsing, Bode calculations and factor/asymptote contributions.
+- `lib/analysis.ts` — analytical transform support used by the Bode workflow.
+- `lib/transforms.ts` — transform calculations and worked results.
+- `lib/convolution.ts` — convolution calculations.
+- `lib/circuits.ts` and `lib/rlc-simulator.ts` — circuit response and RLC simulation models.
+- `app/engineering-plot.tsx`, `app/engineering-schematic.tsx` and `app/engineering-export.tsx` — shared engineering visualization, schematic and export components.
+- `app/course-materials/materials.json` — course-document catalogue.
+- `public/course/` — PDFs and selected lecture-page images currently tracked in the repository.
 
-- Browser build: run `npm ci` then `npm run build:web`. Host `dist` at the root of an HTTPS site. The manifest and service worker support installation and offline use after an initial visit. Open bundled PDFs online once to cache them.
-- Android build: run `npm run build`, then assemble debug with the Android SDK. Set `CB_ANDROID_PREVIEW=1` to use the separate CircuitBench Preview package. The Android test APK installs alongside older versions and has its own local data.
-- Windows build: see [desktop/README.md](desktop/README.md). The self-contained x64 executable opens the embedded workbench in the default browser on a loopback address.
+## Course documents
 
-# CircuitBench 1.1.6
+The current catalogue contains eight documents:
 
-Open **Transform analyser → Solve from formula tables** to select any of the 37 Laplace or 15 Fourier entries from the supplied one-page tables. Choose forward or inverse, select a row, then enter its parameters. The solution shows the matching formula, working, convergence or distribution conditions, and a substituted result. Concrete signals get time-domain and spectrum plots. Impulse stems show weight. The principal-value and finite-part curves show the ordinary values away from the singular point.
+1. Network Theory lecture notes.
+2. Damping and transient response.
+3. Laplace transforms.
+4. Frequency response.
+5. Fourier series and transforms.
+6. Magnetic coupling and networks.
+7. ELE2122 Tutorial 3 questions.
+8. ELE2122 Tutorial 3 solutions.
 
-General rules involving an unspecified signal or initial values retain those quantities symbolically. For those rules, the table gives the derivation and symbolic result, with no graph until a concrete function is available. The existing free-form expression interface retains its prior recognition and numerical fallback behavior.
+The catalogue records document titles, page counts and file sizes. These files are currently included under `public/course/`; they are not Drive-linked in this branch.
 
-## Test build
+## Appearance and responsive behavior
 
-Set `CB_SIDE_BY_SIDE=1` for the Android debug build to install under the **CircuitBench Formulas** app name without replacing the older app. This separate app has its own saved data. Leave that environment variable unset for the original application ID, and use the original signing key for an in-place update.
+The current tracked stylesheet is `app/globals.css`. It defines the application's visual system and responsive layouts, including a mobile layout. The root layout registers the PWA service worker and supplies the web-app manifest.
 
-Run `npm ci`, `npm run build`, and `npm run verify` before assembling. Run `node --import tsx scripts/transform-table.test.ts` to check catalog coverage, TeX rendering, domain checks and sample plot values.
+Do not assume that settings for multiple accent colours, selectable interface densities, light/dark/system themes, a recent-activity dashboard, a collapsible desktop sidebar or mobile bottom navigation are implemented: those features are not established by the current tracked application files.
 
-# CircuitBench 1.1.5
+## Web app and offline behavior
 
-Laplace analysis now derives exact results for constants, real exponentials and exponentially scaled sinusoids. It shows Euler expansion, integration, complex fraction simplification, the region of convergence and an example complex evaluation. The spectra use the exact result where the transform converges. Other Laplace inputs use labeled finite-window estimates with actual midpoint working.
+The repository includes:
 
-# CircuitBench 1.1.4
+- `public/manifest.webmanifest` — install metadata for supported browsers.
+- `components/pwa-register.tsx` — service-worker registration.
+- `public/sw.js` — a service worker that precaches the app shell and caches same-origin GET responses as they are requested.
 
-Fixed missing square-root symbols in worked equations. A chart sizing rule was overriding the height of KaTeX radicals. The inverse Laplace example `1/(s^2+10)` now displays `sqrt(10)` in the frequency and final answer.
+This is a web/PWA implementation. The service worker's cache strategy does **not** establish that every route, document or feature is available offline on a fresh installation. Test offline behavior on the target browser and device before making offline-availability claims.
 
-# CircuitBench 1.1.3 — smaller APK
+## Development setup
 
-13 documents now use Drive links; eight supplied PDFs remain offline pending verified links. See [RELEASE-1.1.3.md](RELEASE-1.1.3.md) for details and tests. Earlier release notes below describe older builds.
+### Requirements
 
-# CircuitBench 1.1.2 — offline Android edition
+- Node.js **22.13.0 or later** (declared in `package.json`).
+- npm.
+- A supported desktop browser for local development and manual UI checks.
 
-See [RELEASE-1.1.2.md](RELEASE-1.1.2.md) for current changes, tests, installation and limitations. This version bundles **21 PDFs and 42 figures**. The notes below describe earlier releases.
+### Install and run
 
-# CircuitBench 1.1.0 — Android upgrade
+From the repository root:
 
-See [UPGRADE-REPORT.md](UPGRADE-REPORT.md) for installation, feature changes, PDF inventory, test results and remaining limits. The original source and prior APK were preserved.
+```bash
+npm ci
+npm run dev
+```
 
-# CircuitBench Android — offline edition
+Open the local URL printed by the development server.
 
-This is an Android Studio project, not an APK and not a published Play Store listing.
+### Build and lint
 
-The app bundles the current CircuitBench calculators, notes, 42 lecture images and eight original PDFs. All core pages use local assets whether the device is online or offline. No login, first-run download, browser cache or service worker is required. External web links open in the user's browser. Content updates require a new app version; the app does not silently download executable web code.
+```bash
+npm run build
+npm run lint
+```
 
-## Bench update
+The build command runs the repository's Vinext framework wrapper. The lint command runs ESLint.
 
-The home bench now has Capacitance (RC) and Inductance (RL) buttons. Resistance remains adjustable in both modes. RC measures output across C and uses tau = RC; RL measures output across R and uses tau = L/R. Switching keeps the entered component values. The schematic, presets, step/pulse curves, cutoff plot and teaching notes update together. Five numerical regression tests pass (`node --experimental-strip-types --test scripts/first-order.test.mjs`).
+### Engineering regression checks
 
-## Included
+Run the existing numerical regression checks with:
 
-- Circuit lab, RC/RL/RLC explorer, Bode analyzer, Fourier/Laplace/Z transform tools, convolution, practice and Multisim guidance from the existing CircuitBench implementation.
-- 27 routes, 10 topic guides and six course notebook sections.
-- Eight PDFs with a native offline page reader, including source-page navigation.
-- Android document-save dialog for PDF, PNG, SVG, CSV and model JSON exports; image clipboard and system printing integration.
-- Local saved models. No ads, analytics, account system, backend or INTERNET permission.
+```bash
+node tests/engineering-checks.cjs
+```
 
-The numerical tools keep their existing capabilities and limitations; this conversion does not add actual SPICE or Multisim execution.
+The test script exercises Fourier and inverse-transform examples, parser safety, RLC response cases, passive-energy decay, convolution and KaTeX rendering. It uses esbuild and the installed project dependencies.
 
-## Build in Android Studio
+There is currently **no** `npm run verify` script in `package.json`. Do not use that command unless a future commit adds it.
 
-1. Install Android Studio from https://developer.android.com/studio and review/accept its SDK licenses yourself.
-2. Open the `android` directory. Install Android SDK 36 and Build Tools 35.0.0 when prompted. Use JDK 17 or 21 and Gradle 8.13. The project pins Android Gradle Plugin 8.13.2.
-3. The bundled web assets are already built in `android/app/src/main/assets/www`. You do not need Node to build this exact snapshot.
-4. Build > Build App Bundle(s) / APK(s) > Build APK(s) for a debug installation, or Generate Signed Bundle / APK for release. Choose AAB for Google Play.
-5. Test a fresh installation in airplane mode before signing the release. See TESTING.md.
+## Repository structure
 
-The official Gradle 8.13 wrapper is included. From the android directory, run `./gradlew assembleDebug` on Linux/macOS or `gradlew.bat assembleDebug` on Windows after installing and licensing the SDK.
+```text
+app/          Application routes and page-level components
+components/   Shared UI components
+lib/          Engineering calculations and simulation models
+public/       Static assets, PWA files and course documents
+tests/        Engineering regression checks
+scripts/      Build, environment and development helpers
+docs/         Engineering implementation standards
+```
 
-## Edit/rebuild the web tools
+## Platform and release status
 
-From this directory run `npm ci`, `npm run build`, then `npm run verify`. `npm run dev` previews the web UI; native PDF and save/share behavior requires Android. The web router uses client rendering directly rather than the server rendering used by the hosted site.
+The current `main` branch is the web application described above. It contains a PWA manifest and service worker, but the repository tree does not currently contain an `android/` Android Studio project or a `desktop/` Windows WebView2 project.
 
-## Signing and Google Play
+Accordingly, this README makes no claim that a native Android APK, Windows executable, signed release package or Play Store submission can be built from this branch. Those deliverables require their platform projects, build configuration and release verification to be present in the repository.
 
-The provisional package ID is `ug.circuitbench.app`. Confirm ownership/availability before the first Play upload; it cannot be changed for an existing listing. Increment versionCode for each upload. Never share signing passwords or keystores in chat or commit them.
+## Verification boundaries
 
-Android Studio can create your upload key. Alternatively the release build reads CB_KEYSTORE, CB_STORE_PASSWORD, CB_KEY_ALIAS and CB_KEY_PASSWORD from the local environment. No signing key is included.
+A source-code review can confirm that files and implementation paths exist; it cannot by itself prove that every interface works on every device. Before a release, run the build and regression checks above, then manually test:
 
-Before publication: finish device tests, create/verify your Play Console developer account, configure Play App Signing, complete the store listing, content rating, Data safety, privacy policy and required testing track. Google reviews the app; this package does not guarantee approval. Some personal accounts require a closed test with 12 testers continuously opted in for 14 days.
+- Each route on desktop and a narrow mobile viewport.
+- Circuit inputs, presets, plots and numerical outputs.
+- Bode transfer-function parsing, factor toggles, cursor readouts and exports.
+- Transform modes, domain/convergence handling and plotted results.
+- RLC damping cases and convolution examples.
+- PDF opening and downloading.
+- PWA installation and offline behavior after a fresh install and after previously visited pages have been cached.
 
-The embedded lecture PDFs and figures retain their authors' rights. Confirm permission to distribute those documents publicly before publishing this edition; personal study access alone does not establish redistribution rights. Keep the complete personal build private until this is resolved.
-
-## Current verification limits
-
-The web build, TypeScript checks and offline asset integrity pass. Browser checks confirmed the RC preset (0.1 ms / 1590 Hz), RLC damping changes (ζ = 1 at R = 200 Ω, L = 0.1 H, C = 10 µF), bookshelf navigation and the Laplace course notebook. The SDK licenses were accepted with user authorization. Java compilation and assembleDebug pass. The companion CircuitBench-1.0.0-test.apk is debug-signed, and apksigner verifies its v2 signature. All 59 bundled web files match their source bytes, including eight PDFs. Emulator/phone tests, release AAB generation and Play submission have NOT been completed. Do not describe this project as device-tested or Play-ready.
-
-## Version 1.0.1 — offline formula rendering
-
-Equations now use KaTeX HTML layout with accessible MathML and bundled local fonts. This fixes raw TeX display in Android WebViews without MathML support. Build, TypeScript, offline asset checks, fraction markup and 19 local WOFF2 font references pass. Version code 2 uses the same test signing certificate as 1.0.0. Device visual verification remains pending.
+Record the tested browser/device, commands, results and any known limitations in the release notes. Do not describe an unperformed device test as passed.
