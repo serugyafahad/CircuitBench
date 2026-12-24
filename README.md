@@ -215,3 +215,7 @@ Record the tested browser/device, commands, results and any known limitations in
 ## Contributing and security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development and engineering review standards, and [SECURITY.md](SECURITY.md) for private vulnerability reporting guidance.
+
+## Licensing and course-material rights
+
+There is currently no `LICENSE` file at the repository root. Do not assume that the application source is licensed for redistribution, modification or commercial reuse. The course PDFs and images may have separate rights and must be reviewed independently before redistribution. A project licence must be selected deliberately before publishing reusable source releases.
