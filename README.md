@@ -211,3 +211,7 @@ A source-code review can confirm that files and implementation paths exist; it c
 - PWA installation and offline behavior after a fresh install and after previously visited pages have been cached.
 
 Record the tested browser/device, commands, results and any known limitations in the release notes. Do not describe an unperformed device test as passed.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and engineering review standards, and [SECURITY.md](SECURITY.md) for private vulnerability reporting guidance.
