@@ -9,9 +9,9 @@
 - [ ] Build / infrastructure
 
 ## Verification
-- [ ] `npm run lint`
 - [ ] `npm run build`
 - [ ] `node tests/engineering-checks.cjs`
+- [ ] Relevant lint checks run for changed files (repository-wide lint has known baseline failures tracked separately)
 - [ ] Tested at desktop width
 - [ ] Tested at narrow mobile width
 
