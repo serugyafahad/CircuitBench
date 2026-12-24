@@ -4,6 +4,11 @@
 
 This README documents the implementation present in the repository. It does not describe planned features or older Android/Windows packages that are not currently tracked in `main`.
 
+![CircuitBench application icon](public/app-icon.svg)
+
+The icon is the current application identity. Screenshots of the live interface will be added after capturing and verifying the current `main` build.
+
+
 ## Current application
 
 The application includes the following routes and tools:
