@@ -219,3 +219,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development and engineering review st
 ## Licensing and course-material rights
 
 There is currently no `LICENSE` file at the repository root. Do not assume that the application source is licensed for redistribution, modification or commercial reuse. The course PDFs and images may have separate rights and must be reviewed independently before redistribution. A project licence must be selected deliberately before publishing reusable source releases.
+
+## Continuous verification
+
+GitHub Actions runs the reproducible dependency install, production build and engineering regression checks in [`.github/workflows/quality.yml`](.github/workflows/quality.yml). The regression suite checks selected Fourier/Laplace/Z-transform cases, inverse transforms, RLC response, convolution and expression-parser safety.
+
+Repository-wide ESLint currently reports pre-existing findings; it is intentionally not represented as a passing CI gate. Track cleanup in [issue #3](https://github.com/serugyafahad/CircuitBench/issues/3). The numerical regression suite is not a substitute for browser, mobile-layout or real-device acceptance testing.
