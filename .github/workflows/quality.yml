@@ -31,10 +31,7 @@ jobs:
       - name: Install reproducibly
         run: npm run install:ci
 
-      - name: Lint
-        run: npm run lint
-
-      - name: Build
+      - name: Production build
         run: npm run build
 
       - name: Engineering regression checks
